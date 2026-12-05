@@ -1,17 +1,26 @@
 'use client';
 
-import { createContext, useContext, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
+import { useServer } from 'fumadocs-openapi';
 import { createOpenAPIPage, type OpenAPIPageProps } from 'fumadocs-openapi/ui';
 import PlaygroundClient from 'fumadocs-openapi/ui/playground/client';
 
+const sandboxBaseUrl = 'https://sandbox.api.eqxpay.io';
+const productionBaseUrl = 'https://api.eqxpay.io';
+const productionHostname = new URL(productionBaseUrl).hostname;
+
 const EndpointContext = createContext<{
   intro: ReactNode;
+  environmentSelect: ReactNode;
+  productionSelected: boolean;
   sandboxUrl?: string;
   setLocalSandbox: (url: string | undefined) => void;
   canChangeSandbox: boolean;
 }>({
   intro: null,
+  environmentSelect: null,
+  productionSelected: false,
   setLocalSandbox() {},
   canChangeSandbox: false,
 });
@@ -19,15 +28,19 @@ const EndpointContext = createContext<{
 function SandboxSetup() {
   const { setLocalSandbox } = useContext(EndpointContext);
   const [showForm, setShowForm] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
 
   function selectSandbox(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const input = String(new FormData(event.currentTarget).get('sandbox') ?? '').trim();
     const url = URL.parse(input);
+    if (url?.hostname.replace(/\.$/, '') === productionHostname) {
+      setError('Use a sandbox URL for the playground.');
+      return;
+    }
     if (!url || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
         url.origin === window.location.origin) {
-      setError(true);
+      setError('Enter an HTTPS sandbox URL without credentials, a query, or a fragment.');
       return;
     }
     setLocalSandbox(url.origin + url.pathname.replace(/\/+$/, ''));
@@ -45,23 +58,34 @@ function SandboxSetup() {
           className="mt-1 block min-h-11 w-full rounded-md border bg-fd-background px-2 font-mono text-sm"
           name="sandbox"
           type="url"
+          defaultValue={sandboxBaseUrl}
           autoComplete="off"
           required
         />
       </label>
       <p className="text-sm text-fd-muted-foreground">Use the HTTPS base URL EQX issued during sandbox onboarding. Enter only sandbox credentials in the playground.</p>
-      {error && <p role="alert" className="text-sm text-fd-foreground">Enter an HTTPS sandbox URL without credentials, a query, or a fragment.</p>}
+      {error && <p role="alert" className="text-sm text-fd-foreground">{error}</p>}
       <div className="flex flex-wrap gap-2">
         <button type="submit" className="cta-primary">Use sandbox</button>
-        <button type="button" className="cta-secondary" onClick={() => { setError(false); setShowForm(false); }}>Cancel</button>
+        <button type="button" className="cta-secondary" onClick={() => { setError(''); setShowForm(false); }}>Cancel</button>
       </div>
     </form>
   );
 }
 
+export function EndpointAddress({ method, path }: { method: string; path: string }) {
+  const { server } = useServer();
+  return (
+    <div className="eqx-endpoint-address" role="group" aria-label="Endpoint address">
+      <span className="eqx-http-method" data-method={method}>{method.toUpperCase()}</span>
+      <code>{server?.url}{path}</code>
+    </div>
+  );
+}
+
 function SandboxPlayground() {
-  const { sandboxUrl } = useContext(EndpointContext);
-  if (!sandboxUrl) return null;
+  const { productionSelected, sandboxUrl } = useContext(EndpointContext);
+  if (productionSelected || !sandboxUrl) return null;
 
   return (
     <PlaygroundClient
@@ -82,7 +106,7 @@ function EndpointLayout({ details, examples, playground }: {
   examples: ReactNode;
   playground: ReactNode;
 }) {
-  const { intro, sandboxUrl, canChangeSandbox, setLocalSandbox } = useContext(EndpointContext);
+  const { intro, environmentSelect, productionSelected, sandboxUrl, canChangeSandbox, setLocalSandbox } = useContext(EndpointContext);
   return (
     <div className="eqx-endpoint-layout">
       <section className="eqx-endpoint-details" aria-label="Endpoint details">
@@ -92,9 +116,11 @@ function EndpointLayout({ details, examples, playground }: {
       <aside className="eqx-endpoint-console" aria-label="Request and response">
         <div className="eqx-console-heading not-prose">
           <span>Request and response</span>
-          <span className="eqx-sandbox-label">{sandboxUrl ? 'Sandbox' : 'Examples'}</span>
+          {environmentSelect}
         </div>
-        {sandboxUrl ? (
+        {productionSelected ? (
+          <p className="eqx-examples-note not-prose">Switch to Sandbox to use the playground.</p>
+        ) : sandboxUrl ? (
           <>
             {canChangeSandbox && (
               <p className="eqx-examples-note not-prose">
@@ -110,7 +136,6 @@ function EndpointLayout({ details, examples, playground }: {
           <>
             <SandboxSetup />
             <p className="eqx-examples-note not-prose">
-              Use your sandbox base URL in place of <code>https://example.com</code>.{' '}
               <Link href="/docs/quickstart#before-you-begin">Get sandbox access</Link>
             </p>
           </>
@@ -146,15 +171,38 @@ export function OpenAPIPage({ intro, sandboxUrl: configuredSandbox, ...props }: 
   sandboxUrl?: string;
 }) {
   const [localSandbox, setLocalSandbox] = useState<string>();
+  const [productionSelected, setProductionSelected] = useState(false);
+  const restoreSelectFocus = useRef(false);
   const sandboxUrl = configuredSandbox ?? localSandbox;
+  const exampleUrl = productionSelected ? productionBaseUrl : (sandboxUrl ?? sandboxBaseUrl);
   const bundled = props.payload.bundled;
   const payload = useMemo(() => ({
-    bundled: bundled && localSandbox ? { ...bundled, servers: [{ url: localSandbox }] } : bundled,
-  }), [bundled, localSandbox]);
+    bundled: bundled && { ...bundled, servers: [{ url: exampleUrl }] },
+  }), [bundled, exampleUrl]);
+  const environmentSelect = (
+    <select
+      aria-label="API environment"
+      className="min-h-11 cursor-pointer rounded-lg border bg-fd-card px-2 text-sm font-medium text-fd-foreground"
+      value={productionSelected ? productionBaseUrl : sandboxBaseUrl}
+      onChange={event => {
+        restoreSelectFocus.current = true;
+        setProductionSelected(event.currentTarget.value === productionBaseUrl);
+      }}
+      ref={node => {
+        if (node && restoreSelectFocus.current) {
+          restoreSelectFocus.current = false;
+          node.focus();
+        }
+      }}
+    >
+      <option value={sandboxBaseUrl}>Sandbox</option>
+      <option value={productionBaseUrl}>Production</option>
+    </select>
+  );
 
   return (
-    <EndpointContext.Provider value={{ intro, sandboxUrl, setLocalSandbox, canChangeSandbox: !configuredSandbox }}>
-      <ReferenceOperation key={sandboxUrl ?? 'examples'} {...props} payload={payload} />
+    <EndpointContext.Provider value={{ intro, environmentSelect, productionSelected, sandboxUrl, setLocalSandbox, canChangeSandbox: !configuredSandbox }}>
+      <ReferenceOperation key={exampleUrl} {...props} payload={payload} />
     </EndpointContext.Provider>
   );
 }

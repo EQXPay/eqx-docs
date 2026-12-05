@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import { flattenTree } from 'fumadocs-core/page-tree';
 import { reference } from '@/lib/source';
-import { OpenAPIPage } from '@/components/api-page';
+import { EndpointAddress, OpenAPIPage } from '@/components/api-page';
 import { DocsBody, DocsPage, DocsTitle, MarkdownCopyButton } from 'fumadocs-ui/layouts/docs/page';
 import catalog from '@/lib/api-catalog.json';
 import contract from '@/api-reference/openapi.json';
@@ -17,7 +17,6 @@ export default async function Page({ params }: Props) {
   const endpoint = catalog.find(operation => operation.slug === slug.join('/'));
   if (!page || !endpoint) notFound();
   const sandboxUrl = (contract.servers as { url: string }[])[0]?.url;
-  const requestUrl = (sandboxUrl ?? '') + endpoint.path;
   const description = endpoint.description === endpoint.method.toUpperCase() + ' ' + endpoint.path
     ? null
     : endpoint.description;
@@ -27,10 +26,7 @@ export default async function Page({ params }: Props) {
         <DocsTitle>{page.data.title}</DocsTitle>
         <MarkdownCopyButton markdownUrl={'/markdown' + page.url} />
       </div>
-      <div className="eqx-endpoint-address" role="group" aria-label="Endpoint address">
-        <span className="eqx-http-method" data-method={endpoint.method}>{endpoint.method.toUpperCase()}</span>
-        <code>{requestUrl}</code>
-      </div>
+      <EndpointAddress method={endpoint.method} path={endpoint.path} />
       {description && <p>{description}</p>}
     </header>
   );

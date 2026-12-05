@@ -42,11 +42,30 @@ test('API reference renders parameters and a copyable request', async ({ page })
   await expect(page.locator('main')).toContainText('Authorization');
 });
 
-test('the API reference links to the defined environment URLs without activating them in the playground', async ({ page }) => {
+test('API request examples default to Sandbox and the environment dropdown switches URLs', async ({ page }) => {
+  await page.goto('/reference/sends/getroutes');
+  const requestPanel = page.getByRole('complementary', { name: 'Request and response' });
+  const environment = requestPanel.getByRole('combobox', { name: 'API environment' });
+  await expect(environment).toHaveValue('https://sandbox.api.eqxpay.io');
+  await expect(requestPanel.locator('pre').first()).toContainText('https://sandbox.api.eqxpay.io/v1/api/routes');
+
+  await environment.selectOption({ label: 'Production' });
+  await expect(environment).toBeFocused();
+  await expect(requestPanel.locator('pre').first()).toContainText('https://api.eqxpay.io/v1/api/routes');
+  await expect(page.getByLabel('Endpoint address')).toContainText('https://api.eqxpay.io/v1/api/routes');
+  await expect(requestPanel.getByRole('button', { name: 'Try in Playground' })).toHaveCount(0);
+
+  await environment.selectOption({ label: 'Sandbox' });
+  await expect(requestPanel.locator('pre').first()).toContainText('https://sandbox.api.eqxpay.io/v1/api/routes');
+  await page.goto('/reference/sends/createquote');
+  await expect(requestPanel.locator('pre').first()).toContainText('https://sandbox.api.eqxpay.io/v1/api/quotes');
+});
+
+test('the API reference links to the defined environment URLs and prefills sandbox setup', async ({ page }) => {
   await page.goto('/reference');
   const console = page.getByRole('complementary', { name: 'Request and response' });
   await console.getByRole('button', { name: 'Try in Playground' }).click();
-  await expect(console.getByLabel('Sandbox base URL')).toHaveValue('');
+  await expect(console.getByLabel('Sandbox base URL')).toHaveValue('https://sandbox.api.eqxpay.io');
   await console.getByRole('link', { name: 'Production and sandbox URLs' }).click();
   await expect(page).toHaveURL(/\/docs\/operations\/environments$/);
   await expect(page.getByRole('row', { name: 'Production https://api.eqxpay.io' })).toBeVisible();
@@ -272,6 +291,9 @@ test('the playground uses the sandbox URL a developer explicitly enters', async 
   await sandboxField.fill('http://sandbox.example.test');
   await page.getByRole('button', { name: 'Use sandbox' }).click();
   await expect(page.locator('main').getByRole('alert')).toContainText('Enter an HTTPS sandbox URL');
+  await sandboxField.fill('https://api.eqxpay.io');
+  await page.getByRole('button', { name: 'Use sandbox' }).click();
+  await expect(page.locator('main').getByRole('alert')).toContainText('Use a sandbox URL');
   await sandboxField.fill(sandbox + '/');
   await page.getByRole('button', { name: 'Use sandbox' }).click();
   await page.getByRole('button', { name: 'Try in Playground' }).click();
