@@ -1,0 +1,33 @@
+---
+title: "Make your first API request"
+description: "Check your sandbox credentials and list the send routes available to your workspace."
+type: tutorial
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+  - "specs-v2/002-modules-money-movement-and-accounting/002-feature-retail-offramp/spec.md"
+---
+
+## Before you begin
+
+[Request sandbox access](https://eqxpay.io/#contact) for a sandbox base URL and an integrator API key. Set `EQX_API_BASE` to the URL EQX provides, without a trailing slash or `/v1`. Set `EQX_API_KEY` in your server environment. Keep the key out of application client code and Git.
+
+## List send routes
+
+Run this read-only request from your terminal:
+
+```bash
+curl --fail-with-body "$EQX_API_BASE/v1/api/routes" \
+  -H "X-EQX-API-Key: $EQX_API_KEY"
+```
+
+A successful response returns HTTP 200. Check the items in `data` for a route that matches your market, source asset, and payout method. If no route matches, confirm that it is enabled for your sandbox workspace.
+
+To run the same request in your browser, open **Try in Playground** on [List send routes](/reference/sends/getroutes). If prompted, enter your issued HTTPS sandbox base URL, then use your sandbox key. The browser sends the request directly to the sandbox, which must allow requests from the documentation origin.
+
+## Resolve an error
+
+- For HTTP 401, verify that the key is active and belongs to the sandbox.
+- If curl cannot reach the API, check the base URL against the one EQX provided.
+- For an empty list, check the workspace and the enabled routes.
+
+Continue with [Send money](/docs/guides/send-money) or browse the [API reference](/reference).

@@ -1,0 +1,39 @@
+---
+title: "Accept a first receive"
+description: "Start and verify a payment on an enabled rail."
+type: tutorial
+sources:
+  - "specs-v2/008-modules-receives/003-feature-receive-lifecycle/spec.md"
+---
+
+1. Read the rail capability to determine customer fields and limits.
+2. Submit a sandbox [receive](/reference/receives/createcollection) with a caller-generated reference and idempotency key.
+3. Store the returned ID and display payment instructions if supplied.
+4. Check the [current state](/reference/receives/getcollection) and match the reference to your test order.
+
+## Build the request
+
+For a sandbox workspace with Malawi mobile money enabled, send a request like this. Set `ACCESS_TOKEN` to the sandbox workspace's access token, `REQUEST_KEY` to a new idempotency key, and `TEST_PHONE` to the test number approved for your sandbox.
+
+```bash
+jq -n --arg phone "$TEST_PHONE" '{
+  amount: 5000,
+  currency: "MWK",
+  reference: "sandbox-order-001",
+  customer: { phone_number: $phone }
+}' | curl --fail-with-body -X POST \
+  "$EQX_API_BASE/v1/collections/MW/rails/mobile_money" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Idempotency-Key: $REQUEST_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @-
+```
+
+The example amount is 5,000 tambala. Use a value within the range returned by the selected rail. A successful create returns HTTP 201 and a `collection_id`. Replace `RECEIVE_ID` with that ID to inspect the payment:
+
+```bash
+curl --fail-with-body "$EQX_API_BASE/v1/collections/$RECEIVE_ID" \
+  -H "Authorization: Bearer $ACCESS_TOKEN"
+```
+
+Confirm that the returned reference matches your order before updating its status. If the create request times out, follow [Recover a timed-out write](/docs/recipes/retry-write).

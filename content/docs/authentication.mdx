@@ -1,0 +1,20 @@
+---
+title: "Authentication"
+description: "Choose the credential accepted by each endpoint and keep it on your server."
+type: reference
+sources:
+  - "specs-v2/005-modules-compliance-access-and-partners/002-feature-auth-and-access/spec.md"
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+## Integrator API key
+
+[Request sandbox access](/docs/quickstart#before-you-begin) to get your sandbox URL and integrator API key. On endpoints that support integrator keys, send your key in the `X-EQX-API-Key` header. Keep separate sandbox and production credentials, and load them from your secrets manager.
+
+## Workspace access token
+
+The current Receives and Hosted Checkout endpoints require a workspace access token. Send it with `Authorization: Bearer ACCESS_TOKEN`. If you need access to these flows, [request sandbox access](/docs/quickstart#before-you-begin) and specify the integration you’re building.
+
+Workspace-scoped requests use the workspace associated with the credentials. If your account has multiple memberships, check that the active workspace is the one you intend to use.
+
+See the [API reference](/reference) for the security scheme associated with each operation.
