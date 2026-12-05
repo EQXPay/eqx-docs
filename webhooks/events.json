@@ -1,0 +1,432 @@
+{
+  "events": [
+    {
+      "event": "retail.transaction.committed",
+      "group": "retail_payout",
+      "summary": "Payout transaction committed",
+      "description": "Fired when a retail payout transaction is successfully committed from an accepted quote. Indicates the payout has entered the processing queue.",
+      "trigger": "Integrator calls `POST /api/transactions/commit` and the transaction is accepted.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "quote_id",
+          "type": "string",
+          "description": "The quote that was converted into this transaction."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "description": "Transaction status at commitment time; typically `PROCESSING`."
+        },
+        {
+          "name": "processing_mode",
+          "type": "string",
+          "description": "Policy-determined processing mode: `AUTO`, `REVIEW_REQUIRED`, or `MANUAL_ONLY`."
+        },
+        {
+          "name": "policy_reason_codes",
+          "type": "string[]",
+          "description": "Policy rule codes that influenced the processing mode, if any."
+        }
+      ]
+    },
+    {
+      "event": "retail.payout.dispatched",
+      "group": "retail_payout",
+      "summary": "Payout dispatched to provider",
+      "description": "Fired when the payout execution has been submitted to the external payout provider and a provider reference has been obtained.",
+      "trigger": "Payout worker successfully submits the execution to the provider and receives a reference.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "execution_id",
+          "type": "string",
+          "description": "Internal execution record ID."
+        },
+        {
+          "name": "provider_reference",
+          "type": "string",
+          "description": "Provider-assigned transaction reference.",
+          "nullable": true
+        },
+        {
+          "name": "provider_status",
+          "type": "string",
+          "description": "Status string returned by the provider at dispatch time."
+        }
+      ]
+    },
+    {
+      "event": "retail.payout.completed",
+      "group": "retail_payout",
+      "summary": "Payout completed successfully",
+      "description": "Fired when the payout provider confirms that funds have been successfully delivered to the beneficiary.",
+      "trigger": "Provider status poll or webhook callback indicates terminal success.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "execution_id",
+          "type": "string",
+          "description": "Internal execution record ID."
+        },
+        {
+          "name": "provider_reference",
+          "type": "string",
+          "description": "Provider-assigned transaction reference."
+        },
+        {
+          "name": "actual_consumed_amount",
+          "type": "string",
+          "description": "Actual source amount consumed for this payout (decimal string)."
+        }
+      ]
+    },
+    {
+      "event": "retail.payout.failed",
+      "group": "retail_payout",
+      "summary": "Payout failed",
+      "description": "Fired when the payout provider reports a terminal failure. No further processing will occur for this execution.",
+      "trigger": "Provider status poll or webhook callback indicates terminal failure.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "execution_id",
+          "type": "string",
+          "description": "Internal execution record ID."
+        },
+        {
+          "name": "reason_code",
+          "type": "string",
+          "description": "EQX-normalised failure reason code."
+        },
+        {
+          "name": "provider_status",
+          "type": "string",
+          "description": "Raw status string from the provider at failure time."
+        }
+      ]
+    },
+    {
+      "event": "retail.payout.reconciliation_required",
+      "group": "retail_payout",
+      "summary": "Payout requires manual reconciliation",
+      "description": "Fired when the payout enters an ambiguous state — provider response is inconclusive and manual reconciliation is required before the outcome can be determined.",
+      "trigger": "Provider status is neither a clear success nor a clear failure after the maximum polling window.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "execution_id",
+          "type": "string",
+          "description": "Internal execution record ID."
+        },
+        {
+          "name": "provider_status",
+          "type": "string",
+          "description": "Last known provider status string."
+        }
+      ]
+    },
+    {
+      "event": "settlement.request.created",
+      "group": "settlement",
+      "summary": "Settlement request created",
+      "description": "Fired when a new settlement request is created for the integrator workspace, representing an obligation to move funds along a rail.",
+      "trigger": "Autoconvert or manual settlement flow creates a settlement request record.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "settlement_rail",
+          "type": "string",
+          "description": "Payment rail used for settlement (e.g. `MPESA`, `BANK_TRANSFER`)."
+        },
+        {
+          "name": "asset",
+          "type": "string",
+          "description": "Source asset being settled (e.g. `USDC`)."
+        },
+        {
+          "name": "requested_amount",
+          "type": "string",
+          "description": "Amount requested for settlement (decimal string)."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "description": "Initial status; typically `PENDING`."
+        },
+        {
+          "name": "processing_mode",
+          "type": "string",
+          "description": "Policy-determined mode: `AUTO`, `REVIEW_REQUIRED`, or `MANUAL_ONLY`."
+        },
+        {
+          "name": "policy_reason_codes",
+          "type": "string[]",
+          "description": "Policy rule codes that influenced the processing mode, if any."
+        }
+      ]
+    },
+    {
+      "event": "settlement.request.funded",
+      "group": "settlement",
+      "summary": "Settlement request funded",
+      "description": "Fired when the liquidity pool confirms sufficient funds have been allocated to cover the settlement request.",
+      "trigger": "LP funding attribution step completes for the settlement request.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "settlement_request_id",
+          "type": "string",
+          "description": "Settlement request ID."
+        },
+        {
+          "name": "funded_amount",
+          "type": "string",
+          "description": "Amount allocated from the liquidity pool (decimal string)."
+        },
+        {
+          "name": "liquidity_pool_id",
+          "type": "string",
+          "description": "LP pool that funded this request."
+        }
+      ]
+    },
+    {
+      "event": "settlement.request.executed",
+      "group": "settlement",
+      "summary": "Settlement request executed",
+      "description": "Fired when the settlement instruction has been submitted to the rail and is awaiting final confirmation.",
+      "trigger": "Settlement worker submits the instruction to the payout provider or bank rail.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "settlement_request_id",
+          "type": "string",
+          "description": "Settlement request ID."
+        },
+        {
+          "name": "provider_reference",
+          "type": "string",
+          "description": "Provider or rail reference for the submitted instruction.",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "event": "settlement.request.completed",
+      "group": "settlement",
+      "summary": "Settlement request completed",
+      "description": "Fired when the settlement rail confirms final delivery of funds to the destination.",
+      "trigger": "Provider or rail confirms terminal success for the settlement instruction.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "settlement_request_id",
+          "type": "string",
+          "description": "Settlement request ID."
+        },
+        {
+          "name": "completed_at",
+          "type": "string (ISO 8601)",
+          "description": "Timestamp of confirmed completion."
+        },
+        {
+          "name": "actual_settled_amount",
+          "type": "string",
+          "description": "Final settled amount (decimal string)."
+        }
+      ]
+    },
+    {
+      "event": "settlement.request.failed",
+      "group": "settlement",
+      "summary": "Settlement request failed",
+      "description": "Fired when the settlement instruction reaches a terminal failure state on the rail.",
+      "trigger": "Provider or rail returns a terminal failure for the settlement instruction.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "settlement_request_id",
+          "type": "string",
+          "description": "Settlement request ID."
+        },
+        {
+          "name": "reason_code",
+          "type": "string",
+          "description": "EQX-normalised failure reason code."
+        }
+      ]
+    },
+    {
+      "event": "deposit.received",
+      "group": "deposit",
+      "summary": "On-chain deposit detected",
+      "description": "Fired when an on-chain deposit transaction is first detected by the custody indexer. The deposit is unconfirmed at this point.",
+      "trigger": "Custody indexer observes a new inbound transaction to the custody address.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "description": "On-chain transaction hash."
+        },
+        {
+          "name": "asset",
+          "type": "string",
+          "description": "Deposited asset (e.g. `USDC`)."
+        },
+        {
+          "name": "amount",
+          "type": "string",
+          "description": "Gross deposited amount (decimal string)."
+        },
+        {
+          "name": "network",
+          "type": "string",
+          "description": "Blockchain network (e.g. `POLYGON`, `TRON`)."
+        }
+      ]
+    },
+    {
+      "event": "deposit.confirmed",
+      "group": "deposit",
+      "summary": "On-chain deposit confirmed",
+      "description": "Fired when the on-chain deposit has reached the required number of block confirmations and is considered final on-chain.",
+      "trigger": "Custody indexer confirms the required block depth for the deposit transaction.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "description": "On-chain transaction hash."
+        },
+        {
+          "name": "confirmations",
+          "type": "number",
+          "description": "Number of block confirmations at the time of this event."
+        }
+      ]
+    },
+    {
+      "event": "deposit.credited",
+      "group": "deposit",
+      "summary": "Deposit credited to user balance",
+      "description": "Fired when a confirmed on-chain deposit has been processed and the net amount has been credited to the user's balance. This is the primary event integrators use to confirm funds are available.",
+      "trigger": "Inbound funding processing step completes and credits the user balance.",
+      "status": "active",
+      "payload": [
+        {
+          "name": "flow",
+          "type": "string",
+          "description": "Processing flow applied: `AUTOCONVERT`, `HOLD`, or `DIRECT_CREDIT`."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Currency of the credited amount (e.g. `KES`, `NGN`, `USDC`)."
+        },
+        {
+          "name": "net_amount",
+          "type": "string",
+          "description": "Net amount credited after fees (decimal string)."
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "Source type: `ONCHAIN`."
+        },
+        {
+          "name": "external_reference",
+          "type": "string",
+          "description": "On-chain transaction hash or external reference.",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "event": "deposit.failed",
+      "group": "deposit",
+      "summary": "Deposit processing failed",
+      "description": "Fired when a detected deposit cannot be credited — for example, due to a compliance hold or processing error.",
+      "trigger": "Inbound funding processing step encounters a terminal error.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "description": "On-chain transaction hash."
+        },
+        {
+          "name": "reason_code",
+          "type": "string",
+          "description": "EQX-normalised failure reason code."
+        }
+      ]
+    },
+    {
+      "event": "customer.verification.approved",
+      "group": "customer_verification",
+      "summary": "Customer KYC/KYB approved",
+      "description": "Fired when a customer's identity verification is approved and they are granted full access to the platform.",
+      "trigger": "KYC/KYB review step completes with an approved outcome.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "description": "EQX user ID of the verified customer."
+        },
+        {
+          "name": "verification_level",
+          "type": "string",
+          "description": "Verification tier achieved (e.g. `BASIC`, `ENHANCED`)."
+        },
+        {
+          "name": "approved_at",
+          "type": "string (ISO 8601)",
+          "description": "Timestamp of approval."
+        }
+      ]
+    },
+    {
+      "event": "customer.verification.rejected",
+      "group": "customer_verification",
+      "summary": "Customer KYC/KYB rejected",
+      "description": "Fired when a customer's identity verification is rejected and access to regulated features is denied.",
+      "trigger": "KYC/KYB review step completes with a rejected outcome.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "description": "EQX user ID."
+        },
+        {
+          "name": "reason_code",
+          "type": "string",
+          "description": "EQX-normalised rejection reason code."
+        }
+      ]
+    },
+    {
+      "event": "customer.verification.review_required",
+      "group": "customer_verification",
+      "summary": "Customer verification requires manual review",
+      "description": "Fired when a customer's identity verification cannot be automatically determined and requires manual review by the compliance team.",
+      "trigger": "KYC/KYB automated checks are inconclusive and the case is escalated.",
+      "status": "planned",
+      "payload": [
+        {
+          "name": "user_id",
+          "type": "string",
+          "description": "EQX user ID."
+        },
+        {
+          "name": "review_reason",
+          "type": "string",
+          "description": "Reason the case was escalated to manual review."
+        }
+      ]
+    }
+  ]
+}

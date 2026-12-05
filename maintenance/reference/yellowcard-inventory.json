@@ -1,0 +1,1964 @@
+[
+  {
+    "url": "https://docs.yellowcard.engineering",
+    "status": 200,
+    "headings": [
+      "Build with Yellow Card",
+      "Payments Infrastructure that works",
+      "Support"
+    ],
+    "characters": 160699,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog",
+    "status": 200,
+    "headings": [
+      "Changelog",
+      "v1.0.37",
+      "v1.0.36",
+      "v1.0.28",
+      "v1.0.27",
+      "v1.0.26",
+      "v1.0.25",
+      "v1.0.24",
+      "v1.0.23",
+      "v1.0.22",
+      "v1.0.21"
+    ],
+    "characters": 126714,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/release-post-template",
+    "status": 200,
+    "headings": [
+      "v1.0.11",
+      "[1.0.11] - Date [2024-03-25]",
+      "Updated"
+    ],
+    "characters": 121517,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v101",
+    "status": 200,
+    "headings": [
+      "v1.0.1"
+    ],
+    "characters": 116884,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1010",
+    "status": 200,
+    "headings": [
+      "v1.0.10",
+      "[1.0.10] - 2024-03-18",
+      "Added",
+      "Changed",
+      "Fixed"
+    ],
+    "characters": 123764,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1015",
+    "status": 200,
+    "headings": [
+      "v1.0.15",
+      "[1.0.15] - Date [2024-10-14]",
+      "Added",
+      "Updated"
+    ],
+    "characters": 122192,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1016",
+    "status": 200,
+    "headings": [
+      "v1.0.16",
+      "[1.0.16] - Date [2024-10-24]",
+      "Updated",
+      "Guides",
+      "API Reference"
+    ],
+    "characters": 123703,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1017",
+    "status": 200,
+    "headings": [
+      "v1.0.17",
+      "[1.0.17] - Date [2024-11-11]",
+      "Updated",
+      "Guides",
+      "API Reference"
+    ],
+    "characters": 123247,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1018",
+    "status": 200,
+    "headings": [
+      "v1.0.18",
+      "[1.0.18] - Date [2024-11-25]",
+      "Updated",
+      "API Reference"
+    ],
+    "characters": 122080,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1019",
+    "status": 200,
+    "headings": [
+      "v1.0.19",
+      "Date [2024-12-09]",
+      "Added",
+      "API Reference",
+      "Updated",
+      "API Reference"
+    ],
+    "characters": 121630,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v102",
+    "status": 200,
+    "headings": [
+      "v1.0.2"
+    ],
+    "characters": 116256,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1020",
+    "status": 200,
+    "headings": [
+      "v1.0.20",
+      "Date [2025-02-05]",
+      "Updated",
+      "API reference",
+      "Guides"
+    ],
+    "characters": 122318,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1021",
+    "status": 200,
+    "headings": [
+      "v1.0.21",
+      "Date [2025-03-06]",
+      "Updated",
+      "Guides"
+    ],
+    "characters": 120064,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1022",
+    "status": 200,
+    "headings": [
+      "v1.0.22",
+      "Date [2025-03-28]",
+      "Updated",
+      "Guides"
+    ],
+    "characters": 122782,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1023",
+    "status": 200,
+    "headings": [
+      "v1.0.23",
+      "Date [2025-05-23]",
+      "Updated",
+      "API Reference"
+    ],
+    "characters": 120621,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1024",
+    "status": 200,
+    "headings": [
+      "v1.0.24",
+      "Date [2025-05-28]",
+      "Updated",
+      "Guides",
+      "API Reference"
+    ],
+    "characters": 122304,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1025",
+    "status": 200,
+    "headings": [
+      "v1.0.25",
+      "Date [2025-06-23]",
+      "Updated",
+      "Guides"
+    ],
+    "characters": 119618,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1026",
+    "status": 200,
+    "headings": [
+      "v1.0.26",
+      "Date [2025-06-26]",
+      "Updated",
+      "Guides"
+    ],
+    "characters": 121496,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1027",
+    "status": 200,
+    "headings": [
+      "v1.0.27",
+      "Date [2025-09-01]",
+      "Updated",
+      "Guides",
+      "API Reference"
+    ],
+    "characters": 120116,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1028",
+    "status": 200,
+    "headings": [
+      "v1.0.28",
+      "Date [2025-09-19]",
+      "Updated",
+      "Guides"
+    ],
+    "characters": 119363,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1029",
+    "status": 200,
+    "headings": [
+      "v1.0.36",
+      "Date [2026-04-14]",
+      "Updated",
+      "API Reference"
+    ],
+    "characters": 121869,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v1038",
+    "status": 200,
+    "headings": [
+      "v1.0.37",
+      "Date [2026-7-1]",
+      "Updated",
+      "API Reference",
+      "Guide"
+    ],
+    "characters": 122236,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v104",
+    "status": 200,
+    "headings": [
+      "v1.0.4"
+    ],
+    "characters": 116007,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v105",
+    "status": 200,
+    "headings": [
+      "v1.0.5",
+      "[1.0.5] - 2023-08-02",
+      "Added",
+      "Changed",
+      "Fixed"
+    ],
+    "characters": 123057,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v109",
+    "status": 200,
+    "headings": [
+      "v1.0.9",
+      "[1.0.9] - 2024-03-01",
+      "Added",
+      "Changed",
+      "Fixed"
+    ],
+    "characters": 121145,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/v110",
+    "status": 200,
+    "headings": [
+      "v1.0.3"
+    ],
+    "characters": 116553,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/changelog/welcome-to-payments-service",
+    "status": 200,
+    "headings": [
+      "v1.0.0"
+    ],
+    "characters": 116073,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/accept-local-currency-payments",
+    "status": 200,
+    "headings": [
+      "Accept Local Currency Payments",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Submit a receive request",
+      "Step 2: Accept the receive request",
+      "Step 3: Confirm the payment",
+      "Step 4 (optional): Send to an external crypto wallet",
+      "Track status with webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 5594,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/accept-stablecoin-payments",
+    "status": 200,
+    "headings": [
+      "Accept Stablecoin payments",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Create a vault",
+      "Step 2: Generate a receive address",
+      "Step 3: Detect the deposit",
+      "Track status with webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 5525,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/access-to-usdeur",
+    "status": 200,
+    "headings": [
+      "Access to USD/EUR (Coming soon)",
+      "Overview",
+      "How it works",
+      "Who this is for",
+      "Next steps"
+    ],
+    "characters": 1872,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/africa",
+    "status": 200,
+    "headings": [
+      "Africa",
+      "Receives",
+      "Sends",
+      "Supported Mobile Networks/ Wallets"
+    ],
+    "characters": 4869,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/api-glossary",
+    "status": 200,
+    "headings": [
+      "API Glossary"
+    ],
+    "characters": 13497,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/api-transaction-limits",
+    "status": 200,
+    "headings": [
+      "Transaction Limits",
+      "Receives",
+      "Sends",
+      "Asia",
+      "Latin America",
+      "Receives",
+      "Sends"
+    ],
+    "characters": 6000,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/asia",
+    "status": 200,
+    "headings": [
+      "Asia",
+      "Sends"
+    ],
+    "characters": 1676,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/authentication-api",
+    "status": 200,
+    "headings": [
+      "Authentication",
+      "Request signature",
+      "IP address whitelist",
+      "401 \u2014 Invalid apiKey signature combination"
+    ],
+    "characters": 2721,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/buy-sell-digital-assets",
+    "status": 200,
+    "headings": [
+      "Enable Customers To Buy & Sell Digital Assets",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration: buy digital assets",
+      "Step 1: Submit a receive request",
+      "Step 2: Accept the receive request",
+      "Step 3: Track the settlement",
+      "Buy webhooks",
+      "Build the integration: sell digital assets",
+      "Step 1: Submit a send request",
+      "Step 2: Accept the send request",
+      "Step 3: Track the settlement",
+      "Sell webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 9897,
+    "code_blocks": 2
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/cancellation-refunds-collection-requests",
+    "status": 200,
+    "headings": [
+      "Cancellation & Refunds: Receive Requests",
+      "Refund flow",
+      "Cancelled  Flow"
+    ],
+    "characters": 2700,
+    "code_blocks": 2
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/channels-api",
+    "status": 200,
+    "headings": [
+      "Channels",
+      "Using Channel Type Instead of Channel ID",
+      "Receives",
+      "Sends",
+      "Asia"
+    ],
+    "characters": 6795,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/convert-fiat-currencies",
+    "status": 200,
+    "headings": [
+      "Convert Fiat Currencies",
+      "What is Convert Fiat Currency?",
+      "Request and Response Body",
+      "Transaction flow"
+    ],
+    "characters": 3963,
+    "code_blocks": 3
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/coverage-api",
+    "status": 200,
+    "headings": [
+      "Coverage Map \ud83c\udf0d"
+    ],
+    "characters": 747,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/creating-a-virtual-account",
+    "status": 200,
+    "headings": [
+      "Create Virtual Accounts",
+      "Overview",
+      "Default Virtual Accounts",
+      "Creating Additional Virtual Accounts",
+      "Account Creation is Asynchronous",
+      "Account Statuses",
+      "Receiving Funds",
+      "Simulating Deposits (Sandbox Only)"
+    ],
+    "characters": 5905,
+    "code_blocks": 6
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/digital-asset-wallet-functionality",
+    "status": 200,
+    "headings": [
+      "Enable Full Digital Asset Wallet Functionality",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Create a vault",
+      "Step 2: Check the available asset config",
+      "Step 3: Generate a receive address",
+      "Step 4: Send to an external wallet",
+      "Track status with webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 9346,
+    "code_blocks": 2
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/direct-settlement",
+    "status": 200,
+    "headings": [
+      "Convert Currencies",
+      "What is convert currency",
+      "Receive Request and Response",
+      "Send Request and Response",
+      "Understanding Partner Fees",
+      "Events"
+    ],
+    "characters": 12532,
+    "code_blocks": 8
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/disbursement-user-journey",
+    "status": 200,
+    "headings": [
+      "Making a Send",
+      "Send Steps & API Overview",
+      "Making a send in Latin America",
+      "Making a send in Asia",
+      "Making a USD/EUR send",
+      "Required Fields",
+      "All Countries",
+      "Country-Specific Fields"
+    ],
+    "characters": 11219,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/environments-api",
+    "status": 200,
+    "headings": [
+      "Environments"
+    ],
+    "characters": 409,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/error-codes",
+    "status": 200,
+    "headings": [
+      "Send and Receive Error Codes"
+    ],
+    "characters": 3391,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/errors-api",
+    "status": 200,
+    "headings": [
+      "Errors"
+    ],
+    "characters": 3364,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/events-api",
+    "status": 200,
+    "headings": [
+      "Events"
+    ],
+    "characters": 5700,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/gas-station-for-custody-sends",
+    "status": 200,
+    "headings": [
+      "Gas fees and the Gas Station for custody sends",
+      "Self-Managed Gas (default)",
+      "Estimate the gas fee",
+      "Yellow Card Gas Station",
+      "How fee deduction works",
+      "Billing and reconciliation",
+      "Enable the Gas Station"
+    ],
+    "characters": 5829,
+    "code_blocks": 3
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/getting-started",
+    "status": 200,
+    "headings": [
+      "Welcome to Yellow Card",
+      "Introduction",
+      "What you can build with Yellow Card:",
+      "Digital Asset infrastructure",
+      "Fiat Payment infrastructure"
+    ],
+    "characters": 2498,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/getting-started-1",
+    "status": 200,
+    "headings": [
+      "Getting Started",
+      "1. Access the Treasury Portal",
+      "2. Generate Your API Keys",
+      "3. Configure Webhooks",
+      "4. Understand Payment Flows",
+      "Fiat Receives",
+      "Fiat Send",
+      "5. Handle Errors Gracefully",
+      "6. Test in Sandbox Environment",
+      "7. Build with AI (optional)"
+    ],
+    "characters": 7320,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/getting-started-api",
+    "status": 200,
+    "headings": [
+      "Onboard with us",
+      "1. Schedule an Introductory Call",
+      "2. Complete the pre-integration form",
+      "3. Submit KYB Documentation",
+      "4. AML Process Review",
+      "5. Legal Agreement",
+      "5. Sandbox API Keys"
+    ],
+    "characters": 2119,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/go-live-api",
+    "status": 200,
+    "headings": [
+      "Going Live",
+      "Go Live Checklist",
+      "**1. Sandbox testing sign off**",
+      "**2. Product API key**",
+      "**3. Production Testing**",
+      "**4. Fund your account**",
+      "**5. Share your launch date**"
+    ],
+    "characters": 2131,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/initiating-sends",
+    "status": 200,
+    "headings": [
+      "Initiate Sends",
+      "Overview",
+      "Step 1: Get the Channel ID",
+      "Step 2: Submit the Send Request",
+      "Supported Networks by Currency",
+      "Common Destination Fields",
+      "Network-Specific Destination Fields",
+      "ACH / WIRE (USD)",
+      "SWIFT (USD, EUR, GBP)",
+      "SEPA (EUR)",
+      "FASTER\\_PAYMENTS (GBP)",
+      "Request Examples by Network",
+      "ACH Send (USD)",
+      "WIRE Send (USD)",
+      "SWIFT Send (USD)",
+      "SWIFT Send to Canada (USD)",
+      "SEPA Send (EUR)",
+      "FASTER\\_PAYMENTS Send (GBP)",
+      "Sends from Custom Wallet Virtual Accounts",
+      "Payment Webhooks"
+    ],
+    "characters": 16353,
+    "code_blocks": 7
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/integration-security-guide",
+    "status": 200,
+    "headings": [
+      "Integration Security Guide",
+      "**1. Secure API Authentication**",
+      "**Use HMAC Authentication**",
+      "**2. Implement API Key Management & Permissions**",
+      "**3. Secure Your Server Environment**",
+      "**Implement IP Whitelisting**",
+      "**4. Secure Webhooks**",
+      "**Validate Webhook Requests**",
+      "**Use Unique Endpoints**",
+      "**Handle Webhook Data Securely**",
+      "**5. Logging and Monitoring**",
+      "**6. Secure Communications**"
+    ],
+    "characters": 5245,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/kyc-metadata",
+    "status": 200,
+    "headings": [
+      "KYC Metadata",
+      "Special use-case: Nigeria",
+      "\ud83d\udd10 Reduced KYC (Tier 0) Support",
+      "\ud83c\udfaf Eligibility Criteria",
+      "\u2705 Required Metadata for Tier 0",
+      "\ud83d\udcc8 Lifetime Limit Enforcement",
+      "\ud83d\udd01 Bypassing Tier 0 Tracking"
+    ],
+    "characters": 3465,
+    "code_blocks": 3
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/latin-america",
+    "status": 200,
+    "headings": [
+      "Latin America",
+      "Receives",
+      "Sends"
+    ],
+    "characters": 2025,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/list-collections-guide-api",
+    "status": 200,
+    "headings": [
+      "List Receive",
+      "Data Filtering",
+      "Fields Description"
+    ],
+    "characters": 9873,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/making-a-collection",
+    "status": 200,
+    "headings": [
+      "Making a Receive",
+      "Receive Steps & API Overview",
+      "Receiving in Latin America"
+    ],
+    "characters": 5789,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/manage-treasury-fx-conversions",
+    "status": 200,
+    "headings": [
+      "Manage Treasury and FX Conversions",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Check eligibility",
+      "Step 2a: Convert automatically",
+      "Step 2b: Request a quote",
+      "Step 3: Review the quote",
+      "Step 4: Accept or reject the quote",
+      "Step 5: Confirm the conversion",
+      "Step 6: Reconcile",
+      "Top up and pay out your balance",
+      "Top up",
+      "Pay out a surplus balance",
+      "Track RFQ status",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 8833,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/mcp",
+    "status": 200,
+    "headings": [
+      "MCP",
+      "What is MCP?",
+      "Yellow Card Payments API MCP Server Setup",
+      "Testing Your MCP Setup"
+    ],
+    "characters": 2933,
+    "code_blocks": 3
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/networks",
+    "status": 200,
+    "headings": [
+      "Networks"
+    ],
+    "characters": 1439,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/offer-dedicated-accounts",
+    "status": 200,
+    "headings": [
+      "Offer Dedicated Accounts to Your Clients",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Create a wallet and virtual account for your client",
+      "Step 2: Wait for the account to become active",
+      "Step 3: Share the account details with your client",
+      "Step 4: Receive deposits",
+      "Step 5: Pay out from the client's wallet",
+      "Step 6: Check the client's balance",
+      "Receiving in Latin America",
+      "Track status with webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 9186,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/pay-global-suppliers-invoices",
+    "status": 200,
+    "headings": [
+      "Pay Global Suppliers & Invoices",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Submit a receive request",
+      "Step 2: Accept the receive request and pay",
+      "Step 3: Confirm the collection",
+      "Step 4: Submit a send request",
+      "Step 5: Accept the send request",
+      "Step 6: Confirm the payment",
+      "Step 7: Reconcile",
+      "Track status with webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 5870,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/payment-reasons-api",
+    "status": 200,
+    "headings": [
+      "Payment Reasons",
+      "USD/EUR",
+      "Asia local-currency corridors"
+    ],
+    "characters": 3063,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/request-for-quote",
+    "status": 200,
+    "headings": [
+      "Request for Quote (RFQ)",
+      "Overview",
+      "How it works:",
+      "Key Benefits:",
+      "Who This Is For",
+      "Step-by-Step Guide to Convert Currencies Using RFQ",
+      "Step 1: Create an RFQ",
+      "Step 2: Review the returned Quote",
+      "Step 3: Accept the Quote",
+      "Step 4: Track Conversion Processing",
+      "Track Status via Webhooks"
+    ],
+    "characters": 3243,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/sandbox-testing-api",
+    "status": 200,
+    "headings": [
+      "Sandbox Testing",
+      "Test account numbers",
+      "Send",
+      "Receive",
+      "Simulating Crypto Send Transactions (Success & Failure)",
+      "Sandbox Simulation Addresses",
+      "\u2705 Success Addresses",
+      "\u274c Failure Addresses",
+      "## \ud83d\udcb0 Simulating Crypto Receive Transactions (Success & Failure)",
+      "\u2705 Simulating a Successful Receive",
+      "\u274c Simulating a Failed Receive",
+      "Simulating Refunds (Success & Failure)",
+      "Receive Refunds (Fiat)",
+      "Send Refunds (Crypto, `directSettlement`)"
+    ],
+    "characters": 8090,
+    "code_blocks": 6
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/send-cross-border-remittances",
+    "status": 200,
+    "headings": [
+      "Send Cross-Border Remittances",
+      "Overview",
+      "How it works",
+      "Key benefits",
+      "Who this is for",
+      "Before you begin",
+      "Build the integration",
+      "Step 1: Get channels and rates",
+      "Step 2: Submit a receive request",
+      "Step 3: Accept the receive request",
+      "Step 4: Confirm the collection",
+      "Step 5: Submit a send request",
+      "Step 6: Accept the send request",
+      "Step 7: Confirm the payout",
+      "Alternative: collect and pay out in one request",
+      "Track status with webhooks",
+      "Test in the sandbox",
+      "Go live",
+      "Next steps"
+    ],
+    "characters": 7384,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/settlement-api",
+    "status": 200,
+    "headings": [
+      "Balance Top up and Pay out",
+      "How do I top up my account balance?",
+      "How do I pay out my account balance?",
+      "What coins and networks do we support for balance pay-outs?",
+      "What coins and networks do we support for balance Top Ups?"
+    ],
+    "characters": 2029,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/sso",
+    "status": 200,
+    "headings": [
+      "SSO",
+      "Overview",
+      "Supported Protocols",
+      "Supported Identity Providers",
+      "Quick Navigation",
+      "Getting Started",
+      "Prerequisites",
+      "Overview of Setup Process",
+      "Step 1: Configure SSO in Treasury Portal",
+      "Provider-Specific Setup Guides",
+      "Okta",
+      "OIDC Setup with Okta",
+      "SAML Setup with Okta",
+      "Microsoft Entra ID (Formerly Azure AD)",
+      "OIDC Setup with Entra ID",
+      "SAML Setup with Entra ID",
+      "Google Workspace",
+      "OIDC Setup with Google Workspace",
+      "SAML Setup with Google Workspace",
+      "Required Attribute Mappings",
+      "For SAML Providers",
+      "For OIDC Providers",
+      "SAML Authentication Flow Requirements",
+      "Supported Flow: SP-Initiated (Service Provider Initiated)",
+      "Unsupported Flow: IdP-Initiated (Identity Provider Initiated)"
+    ],
+    "characters": 25128,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/the-travel-rule-webhook",
+    "status": 200,
+    "headings": [
+      "The travel rule webhook",
+      "Request from Yellow Card",
+      "Your 200 response",
+      "Verifying the signature",
+      "Operating this endpoint",
+      "Things partners get wrong",
+      "1. Answering with your own company details",
+      "2. camelCase field names",
+      "3. Country in the wrong format",
+      "4. Treating `apiKey` as a new secret",
+      "5. Expecting to register more than one endpoint",
+      "Related"
+    ],
+    "characters": 6631,
+    "code_blocks": 2
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/travel-rule-for-custody-sends",
+    "status": 200,
+    "headings": [
+      "Travel rule for custody sends",
+      "Why this exists",
+      "When it applies",
+      "The flow",
+      "Registering your endpoint",
+      "Next"
+    ],
+    "characters": 4895,
+    "code_blocks": 2
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/using-rates-data",
+    "status": 200,
+    "headings": [
+      "Using Rates Data",
+      "Getting rates from the API"
+    ],
+    "characters": 666,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/virtual-accounts",
+    "status": 200,
+    "headings": [
+      "Virtual Accounts",
+      "Overview",
+      "How it works:",
+      "Key Features:",
+      "Who This Is For",
+      "Step-by-Step Guide",
+      "Step 1: Get Onboarded",
+      "Step 2: View Your Virtual Accounts",
+      "Supported Payment Rails",
+      "Step 3: Receive Funds",
+      "Step 4: Create Additional Virtual Accounts (Optional)",
+      "Step 5: Send Funds",
+      "Step 6: Get a Specific Virtual Account",
+      "Virtual Account Statuses",
+      "Virtual Account Object"
+    ],
+    "characters": 11819,
+    "code_blocks": 8
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/wallet-infrastructure-guide",
+    "status": 200,
+    "headings": [
+      "Wallet Infrastructure Guide",
+      "Our Wallet Offering",
+      "Features",
+      "Features",
+      "Customer Receive address",
+      "Crypto Send Capability",
+      "OTC Trading desk",
+      "Treasury management",
+      "Wallet terms and definitions",
+      "Vaults",
+      "Account-Based Tokens",
+      "UTXO-Based Tokens",
+      "Memo-Based Assets",
+      "Best Practices"
+    ],
+    "characters": 5342,
+    "code_blocks": 0
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/webhooks",
+    "status": 200,
+    "headings": [
+      "Webhooks",
+      "Overview",
+      "Account Status Webhooks (VIBAN)",
+      "Example Webhook Event",
+      "Receive Webhooks",
+      "Send Webhooks",
+      "Payment Webhook Events",
+      "Verifying Webhook Signatures",
+      "Which key signs your webhooks"
+    ],
+    "characters": 5644,
+    "code_blocks": 2
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/docs/webhooks-api",
+    "status": 200,
+    "headings": [
+      "Webhooks",
+      "Creating Webhooks",
+      "Webhook Data",
+      "Custody Webhooks",
+      "Custody Events",
+      "Custody Payload",
+      "Verifying the signature",
+      "Handling the payload",
+      "Webhooks are not the travel rule callback"
+    ],
+    "characters": 16789,
+    "code_blocks": 4
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/authentication-javascript-python-go",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106728,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/recipe-title",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106659,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/submit-your-first-collection-request",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106731,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/submit-your-first-collection-request-in-latin-america",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106782,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/submit-your-first-custody-send",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106713,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/submit-your-first-payment-request",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106722,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/submit-your-first-payment-request-in-asia",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106746,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/submit-your-first-usdeur-send-request",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106734,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/recipes/working-with-webhooks",
+    "status": 200,
+    "headings": [
+      "Recipes"
+    ],
+    "characters": 106686,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/accept-receive",
+    "status": 200,
+    "headings": [
+      "Accept Receive Request",
+      "OpenAPI definition"
+    ],
+    "characters": 30730,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/accept-rfq",
+    "status": 200,
+    "headings": [
+      "Accept RFQ",
+      "OpenAPI definition"
+    ],
+    "characters": 9225,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/accept-send",
+    "status": 200,
+    "headings": [
+      "Accept Send Request",
+      "OpenAPI definition"
+    ],
+    "characters": 35429,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/api-quote",
+    "status": 200,
+    "headings": [
+      "Get API Quote",
+      "OpenAPI definition"
+    ],
+    "characters": 10424,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/auto-convert",
+    "status": 200,
+    "headings": [
+      "Auto Convert",
+      "OpenAPI definition"
+    ],
+    "characters": 8820,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/cancel-receive",
+    "status": 200,
+    "headings": [
+      "Cancel Receive Request",
+      "OpenAPI definition"
+    ],
+    "characters": 30531,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/check-eligibility",
+    "status": 200,
+    "headings": [
+      "Check Conversion Eligibility",
+      "OpenAPI definition"
+    ],
+    "characters": 8480,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-callback-config",
+    "status": 200,
+    "headings": [
+      "Create or Update Callback Config",
+      "OpenAPI definition"
+    ],
+    "characters": 8198,
+    "code_blocks": 5
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-receive-account",
+    "status": 200,
+    "headings": [
+      "Create Receive Account",
+      "OpenAPI definition"
+    ],
+    "characters": 6494,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-rfq",
+    "status": 200,
+    "headings": [
+      "Create RFQ",
+      "OpenAPI definition"
+    ],
+    "characters": 11867,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-send",
+    "status": 200,
+    "headings": [
+      "Create Send Transaction",
+      "OpenAPI definition"
+    ],
+    "characters": 15493,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-sub-wallet",
+    "status": 200,
+    "headings": [
+      "Create Wallet",
+      "OpenAPI definition"
+    ],
+    "characters": 11370,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-vault",
+    "status": 200,
+    "headings": [
+      "Create Vault",
+      "OpenAPI definition"
+    ],
+    "characters": 7749,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/create-webhook",
+    "status": 200,
+    "headings": [
+      "Create Webhook",
+      "OpenAPI definition"
+    ],
+    "characters": 7145,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/deny-receive",
+    "status": 200,
+    "headings": [
+      "Deny Receive Request",
+      "OpenAPI definition"
+    ],
+    "characters": 30304,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/deny-send",
+    "status": 200,
+    "headings": [
+      "Deny Send Request",
+      "OpenAPI definition"
+    ],
+    "characters": 35465,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/estimate-fee",
+    "status": 200,
+    "headings": [
+      "Get Fee",
+      "OpenAPI definition"
+    ],
+    "characters": 5586,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/fail-pending-liquidity-send",
+    "status": 200,
+    "headings": [
+      "Fail Send Pending Liquidity",
+      "OpenAPI definition"
+    ],
+    "characters": 35657,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/generate-address",
+    "status": 200,
+    "headings": [
+      "Generate Address",
+      "OpenAPI definition"
+    ],
+    "characters": 7309,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-account",
+    "status": 200,
+    "headings": [
+      "Get Account Balances",
+      "OpenAPI definition"
+    ],
+    "characters": 5479,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-callback-config",
+    "status": 200,
+    "headings": [
+      "Get Callback Config",
+      "OpenAPI definition"
+    ],
+    "characters": 5409,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-channels",
+    "status": 200,
+    "headings": [
+      "Get Channels",
+      "OpenAPI definition"
+    ],
+    "characters": 11605,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-channels-crypto",
+    "status": 200,
+    "headings": [
+      "Get Crypto Channels",
+      "OpenAPI definition"
+    ],
+    "characters": 11448,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-consolidated-recon",
+    "status": 200,
+    "headings": [
+      "Get Reconciliation Report",
+      "OpenAPI definition"
+    ],
+    "characters": 14919,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-conversion",
+    "status": 200,
+    "headings": [
+      "Get Conversion",
+      "OpenAPI definition"
+    ],
+    "characters": 8447,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-country-config",
+    "status": 200,
+    "headings": [
+      "Get Country Config",
+      "OpenAPI definition"
+    ],
+    "characters": 7329,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-crypto-config",
+    "status": 200,
+    "headings": [
+      "Get Asset Config",
+      "OpenAPI definition"
+    ],
+    "characters": 11369,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-crypto-conversion",
+    "status": 200,
+    "headings": [
+      "Lookup Crypto Send",
+      "OpenAPI definition"
+    ],
+    "characters": 10914,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-crypto-conversion-by-sequence-id",
+    "status": 200,
+    "headings": [
+      "Lookup Crypto Send by sequenceId",
+      "OpenAPI definition"
+    ],
+    "characters": 11013,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-custody-send",
+    "status": 200,
+    "headings": [
+      "Get Transaction by ID",
+      "OpenAPI definition"
+    ],
+    "characters": 10860,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-fiat-conversion",
+    "status": 200,
+    "headings": [
+      "Lookup Fiat Conversion by sequenceId",
+      "OpenAPI definition"
+    ],
+    "characters": 66452,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-networks",
+    "status": 200,
+    "headings": [
+      "Get Networks",
+      "OpenAPI definition"
+    ],
+    "characters": 9831,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-rates",
+    "status": 200,
+    "headings": [
+      "Get Rates",
+      "OpenAPI definition"
+    ],
+    "characters": 6438,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-receive",
+    "status": 200,
+    "headings": [
+      "Lookup Receive",
+      "OpenAPI definition"
+    ],
+    "characters": 30860,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-receive-account",
+    "status": 200,
+    "headings": [
+      "Get Receive Account",
+      "OpenAPI definition"
+    ],
+    "characters": 6939,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-receive-by-sequence-id",
+    "status": 200,
+    "headings": [
+      "Lookup Receive by sequenceId",
+      "OpenAPI definition"
+    ],
+    "characters": 30982,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-rfq",
+    "status": 200,
+    "headings": [
+      "Get RFQ",
+      "OpenAPI definition"
+    ],
+    "characters": 8978,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-send",
+    "status": 200,
+    "headings": [
+      "Lookup Send",
+      "OpenAPI definition"
+    ],
+    "characters": 35957,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-send-by-sequence-id",
+    "status": 200,
+    "headings": [
+      "Lookup Send by sequenceId",
+      "OpenAPI definition"
+    ],
+    "characters": 36082,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-sub-wallet-by-id",
+    "status": 200,
+    "headings": [
+      "Get Wallet by ID",
+      "OpenAPI definition"
+    ],
+    "characters": 7577,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-sub-wallet-by-sequence",
+    "status": 200,
+    "headings": [
+      "Get Wallet by sequenceId",
+      "OpenAPI definition"
+    ],
+    "characters": 8067,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-sub-wallets",
+    "status": 200,
+    "headings": [
+      "Get Wallets",
+      "OpenAPI definition"
+    ],
+    "characters": 11984,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-transaction-fee-config",
+    "status": 200,
+    "headings": [
+      "Get Fee Config",
+      "OpenAPI definition"
+    ],
+    "characters": 10423,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-travel-rule-config",
+    "status": 200,
+    "headings": [
+      "Get Travel Rule Config",
+      "OpenAPI definition"
+    ],
+    "characters": 6471,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-vault",
+    "status": 200,
+    "headings": [
+      "Get Vault by ID",
+      "OpenAPI definition"
+    ],
+    "characters": 6645,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-vaults",
+    "status": 200,
+    "headings": [
+      "Get Vaults",
+      "OpenAPI definition"
+    ],
+    "characters": 5690,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-virtual-account-by-id",
+    "status": 200,
+    "headings": [
+      "Get Virtual Account by ID",
+      "OpenAPI definition"
+    ],
+    "characters": 7630,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/get-virtual-bank-onboardings",
+    "status": 200,
+    "headings": [
+      "Get Onboarding Status",
+      "OpenAPI definition"
+    ],
+    "characters": 7394,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/initiate-crypto-conversion",
+    "status": 200,
+    "headings": [
+      "Submit Crypto Send Request",
+      "Supported Stablecoin settlement",
+      "OpenAPI definition"
+    ],
+    "characters": 18306,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/initiate-fiat-conversion",
+    "status": 200,
+    "headings": [
+      "Submit Fiat Conversion Request",
+      "OpenAPI definition"
+    ],
+    "characters": 23164,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-conversions",
+    "status": 200,
+    "headings": [
+      "Get Conversions",
+      "OpenAPI definition"
+    ],
+    "characters": 11526,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-crypto-conversions",
+    "status": 200,
+    "headings": [
+      "List Crypto Sends",
+      "OpenAPI definition"
+    ],
+    "characters": 13958,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-receives",
+    "status": 200,
+    "headings": [
+      "List Receives",
+      "OpenAPI definition"
+    ],
+    "characters": 35702,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-rfqs",
+    "status": 200,
+    "headings": [
+      "Get RFQs",
+      "OpenAPI definition"
+    ],
+    "characters": 10256,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-sends",
+    "status": 200,
+    "headings": [
+      "List Sends",
+      "OpenAPI definition"
+    ],
+    "characters": 41647,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-transactions",
+    "status": 200,
+    "headings": [
+      "Get Transactions",
+      "OpenAPI definition"
+    ],
+    "characters": 15762,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-virtual-accounts",
+    "status": 200,
+    "headings": [
+      "List Virtual Accounts",
+      "OpenAPI definition"
+    ],
+    "characters": 10514,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/list-webhooks",
+    "status": 200,
+    "headings": [
+      "List Webhooks",
+      "OpenAPI definition"
+    ],
+    "characters": 6525,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/process-fiat-conversion",
+    "status": 200,
+    "headings": [
+      "Accept/Deny Fiat Conversion Request",
+      "OpenAPI definition"
+    ],
+    "characters": 67379,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/refund-receive",
+    "status": 200,
+    "headings": [
+      "Refund Receive Request",
+      "OpenAPI definition"
+    ],
+    "characters": 30452,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/reject-rfq",
+    "status": 200,
+    "headings": [
+      "Reject RFQ",
+      "OpenAPI definition"
+    ],
+    "characters": 9576,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/remove-webhook",
+    "status": 200,
+    "headings": [
+      "Delete Webhook",
+      "OpenAPI definition"
+    ],
+    "characters": 4658,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/resolve-bank-account",
+    "status": 200,
+    "headings": [
+      "Resolve Bank Account",
+      "OpenAPI definition"
+    ],
+    "characters": 6281,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/simulate-deposit",
+    "status": 200,
+    "headings": [
+      "Simulate Deposit (Sandbox only)",
+      "OpenAPI definition"
+    ],
+    "characters": 5912,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/simulate-rfq",
+    "status": 200,
+    "headings": [
+      "Simulate RFQ Action (Sandbox only)",
+      "OpenAPI definition"
+    ],
+    "characters": 10221,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/submit-receive-africa",
+    "status": 200,
+    "headings": [
+      "Submit Receive Request - Africa",
+      "OpenAPI definition"
+    ],
+    "characters": 38967,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/submit-receive-latin-america",
+    "status": 200,
+    "headings": [
+      "Submit Receive Request - Latin America",
+      "OpenAPI definition"
+    ],
+    "characters": 36499,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/submit-send-africa",
+    "status": 200,
+    "headings": [
+      "Submit Send Request - Africa",
+      "OpenAPI definition"
+    ],
+    "characters": 49904,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/submit-send-asia",
+    "status": 200,
+    "headings": [
+      "Submit Send Request - Asia",
+      "Asia Send Fields",
+      "Required for all five corridors",
+      "Per-corridor fields",
+      "Field notes",
+      "OpenAPI definition"
+    ],
+    "characters": 57697,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/submit-send-latam",
+    "status": 200,
+    "headings": [
+      "Submit Send Request - LATAM",
+      "LATAM Send Fields",
+      "MXN \u2014 Mexico",
+      "ARS \u2014 Argentina",
+      "BRL \u2014 Brazil",
+      "COP \u2014 Colombia",
+      "USD \u2014 Ecuador",
+      "OpenAPI definition"
+    ],
+    "characters": 59363,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/submit-send-usd",
+    "status": 200,
+    "headings": [
+      "Submit Send Request - USD",
+      "OpenAPI definition"
+    ],
+    "characters": 51033,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/update-sub-wallet",
+    "status": 200,
+    "headings": [
+      "Update Wallet",
+      "OpenAPI definition"
+    ],
+    "characters": 8517,
+    "code_blocks": 1
+  },
+  {
+    "url": "https://docs.yellowcard.engineering/reference/update-webhook",
+    "status": 200,
+    "headings": [
+      "Update Webhook",
+      "OpenAPI definition"
+    ],
+    "characters": 7004,
+    "code_blocks": 1
+  }
+]

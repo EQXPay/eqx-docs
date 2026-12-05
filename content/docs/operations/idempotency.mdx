@@ -1,0 +1,11 @@
+---
+title: "Idempotency and retries"
+description: "Retry write requests without duplicating actions."
+type: reference
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+Send one unique `Idempotency-Key` per business action on endpoints that require it. For a network timeout, reuse the same key, body, and endpoint. A replay can return the previous successful result. Follow the endpoint error contract for an in-flight request or a reused key with different parameters.
+
+[Related reference](/reference).

@@ -1,0 +1,2050 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "EQX Settlement API",
+    "description": "Generated from the checked-out EQX controllers. API paths reflect this contract snapshot; product terminology follows specs-v2.",
+    "version": "2.5.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      },
+      "Idempotency-Key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Idempotency-Key",
+        "description": "Required on critical write endpoints."
+      },
+      "integratorApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-EQX-API-Key"
+      }
+    },
+    "schemas": {
+      "CreateBeneficiaryDto": {
+        "type": "object",
+        "properties": {
+          "payout_method": {
+            "type": "string",
+            "enum": [
+              "MOBILE_MONEY",
+              "BANK_TRANSFER"
+            ],
+            "description": "Payout method"
+          },
+          "payout_provider": {
+            "type": "string",
+            "description": "Payout provider identifier, e.g. MPESA, FLUTTERWAVE"
+          },
+          "provider_hint": {
+            "type": "object",
+            "description": "Provider routing hint, e.g. specific bank gateway"
+          },
+          "account_number": {
+            "type": "string",
+            "description": "Account number or phone number for the payout"
+          },
+          "account_name": {
+            "type": "string",
+            "description": "Account holder full name"
+          },
+          "bank_name": {
+            "type": "object",
+            "description": "Bank name (required for bank transfers)"
+          },
+          "bank_code": {
+            "type": "object",
+            "description": "Bank code or routing number"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code, e.g. KE, NG, GH"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 fiat currency code, e.g. KES, NGN, GHS"
+          }
+        },
+        "required": [
+          "payout_method",
+          "payout_provider",
+          "account_number",
+          "account_name",
+          "country",
+          "currency"
+        ]
+      },
+      "UpdateBeneficiaryDto": {
+        "type": "object",
+        "properties": {
+          "payout_provider": {
+            "type": "string",
+            "description": "Payout provider identifier, e.g. MPESA, FLUTTERWAVE"
+          },
+          "provider_hint": {
+            "type": "object",
+            "description": "Provider routing hint, e.g. specific bank gateway"
+          },
+          "account_number": {
+            "type": "string",
+            "description": "Account number or phone number for the payout"
+          },
+          "account_name": {
+            "type": "string",
+            "description": "Account holder full name"
+          },
+          "bank_name": {
+            "type": "object",
+            "description": "Bank name (required for bank transfers)"
+          },
+          "bank_code": {
+            "type": "object",
+            "description": "Bank code or routing number"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code, e.g. KE, NG, GH"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 fiat currency code, e.g. KES, NGN, GHS"
+          }
+        },
+        "required": [
+          "payout_provider",
+          "account_number",
+          "account_name",
+          "country",
+          "currency"
+        ]
+      },
+      "CreateCheckoutSessionRequestDto": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "example": "MW",
+            "description": "Market code (e.g. MW for Malawi)"
+          },
+          "amount": {
+            "type": "number",
+            "example": 5000,
+            "description": "Amount in minor currency units (e.g. MWK tambala)"
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          },
+          "reference": {
+            "type": "string",
+            "example": "INV-2026-001",
+            "description": "Integrator reconciliation reference"
+          },
+          "description": {
+            "type": "string",
+            "example": "Payment for Order #123",
+            "description": "Human-readable description shown on checkout page"
+          },
+          "metadata": {
+            "type": "object",
+            "example": {
+              "order_id": "ORD-123"
+            },
+            "description": "Arbitrary metadata forwarded to the bound collection"
+          },
+          "success_url": {
+            "type": "string",
+            "example": "https://shop.example.com/checkout/success"
+          },
+          "cancel_url": {
+            "type": "string",
+            "example": "https://shop.example.com/checkout/cancel"
+          },
+          "logo_url": {
+            "type": "string",
+            "example": "https://cdn.example.com/logo.png",
+            "description": "HTTPS URL to the integrator logo shown on the checkout page"
+          },
+          "primary_color": {
+            "type": "string",
+            "example": "#FF5733",
+            "description": "Hex color override for the checkout card primary accent (e.g. #FF5733)"
+          }
+        },
+        "required": [
+          "market",
+          "amount",
+          "currency",
+          "reference",
+          "success_url"
+        ]
+      },
+      "CheckoutSessionResponseDto": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "example": "e3d4b5c6-..."
+          },
+          "integrator_id": {
+            "type": "string",
+            "example": "f1a2b3c4-..."
+          },
+          "market": {
+            "type": "string",
+            "example": "MW"
+          },
+          "amount": {
+            "type": "number",
+            "example": 5000
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          },
+          "reference": {
+            "type": "string",
+            "example": "INV-2026-001"
+          },
+          "description": {
+            "type": "object",
+            "example": "Payment for Order #123",
+            "nullable": true
+          },
+          "metadata": {
+            "type": "object",
+            "example": {
+              "order_id": "ORD-123"
+            },
+            "nullable": true
+          },
+          "success_url": {
+            "type": "string",
+            "example": "https://shop.example.com/checkout/success"
+          },
+          "cancel_url": {
+            "type": "object",
+            "example": "https://shop.example.com/checkout/cancel",
+            "nullable": true
+          },
+          "merchant_name": {
+            "type": "object",
+            "example": "Acme Corp",
+            "nullable": true,
+            "description": "Snapshotted from partner account display name at session creation"
+          },
+          "logo_url": {
+            "type": "object",
+            "example": "https://cdn.example.com/logo.png",
+            "nullable": true
+          },
+          "primary_color": {
+            "type": "object",
+            "example": "#FF5733",
+            "nullable": true
+          },
+          "market_name": {
+            "type": "object",
+            "example": "Malawi",
+            "nullable": true
+          },
+          "session_token": {
+            "type": "string",
+            "example": "a1b2c3d4e5f6...",
+            "description": "Opaque checkout session token (64 hex chars)"
+          },
+          "checkout_url": {
+            "type": "string",
+            "example": "https://checkout.eqxpay.io/a1b2c3d4e5f6..."
+          },
+          "status": {
+            "type": "string",
+            "example": "active",
+            "description": "active | collection_bound | expired | cancelled"
+          },
+          "collection_id": {
+            "type": "object",
+            "example": null,
+            "nullable": true
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "integrator_id",
+          "market",
+          "amount",
+          "currency",
+          "reference",
+          "success_url",
+          "session_token",
+          "checkout_url",
+          "status",
+          "created_at",
+          "updated_at",
+          "expires_at"
+        ]
+      },
+      "MarketResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "MW"
+          },
+          "name": {
+            "type": "string",
+            "example": "Malawi"
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "currency"
+        ]
+      },
+      "RailResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "mobile_money"
+          },
+          "name": {
+            "type": "string",
+            "example": "Mobile Money"
+          },
+          "market": {
+            "type": "string",
+            "example": "MW"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "market"
+        ]
+      },
+      "RailCapabilityResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "mobile_money"
+          },
+          "market": {
+            "type": "string",
+            "example": "MW"
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          },
+          "min_amount": {
+            "type": "number",
+            "example": 100
+          },
+          "max_amount": {
+            "type": "number",
+            "example": 5000000
+          },
+          "supports_refunds": {
+            "type": "boolean",
+            "example": true
+          },
+          "supports_async": {
+            "type": "boolean",
+            "example": false
+          },
+          "settlement_time": {
+            "type": "string",
+            "example": "instant",
+            "description": "instant when same-day, T+N for deferred settlement (e.g. T+1)"
+          },
+          "customer_fields": {
+            "example": [
+              "phone_number"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "providers": {
+            "example": [
+              "airtel_money",
+              "tnm_mpamba"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supported_flows": {
+            "example": [
+              "collection"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "market",
+          "currency",
+          "min_amount",
+          "max_amount",
+          "supports_refunds",
+          "supports_async",
+          "settlement_time",
+          "customer_fields",
+          "providers",
+          "supported_flows"
+        ]
+      },
+      "CreateCollectionRequestDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "example": 5000,
+            "description": "Amount in minor currency units (e.g. MWK tambala)"
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          },
+          "reference": {
+            "type": "string",
+            "example": "INV-2026-001",
+            "description": "Integrator reconciliation reference"
+          },
+          "customer": {
+            "type": "object",
+            "example": {
+              "phone_number": "+265991234567"
+            },
+            "description": "Rail-required customer fields"
+          },
+          "metadata": {
+            "type": "object",
+            "example": {
+              "order_id": "ORD-123"
+            },
+            "description": "Arbitrary integrator metadata preserved in all webhook payloads"
+          }
+        },
+        "required": [
+          "amount",
+          "currency",
+          "reference",
+          "customer"
+        ]
+      },
+      "CollectionResponseDto": {
+        "type": "object",
+        "properties": {
+          "collection_id": {
+            "type": "string",
+            "example": "e3d4b5c6-..."
+          },
+          "integrator_id": {
+            "type": "string",
+            "example": "f1a2b3c4-..."
+          },
+          "market": {
+            "type": "string",
+            "example": "MW"
+          },
+          "rail": {
+            "type": "string",
+            "example": "mobile_money"
+          },
+          "amount": {
+            "type": "number",
+            "example": 5000
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          },
+          "reference": {
+            "type": "string",
+            "example": "INV-2026-001"
+          },
+          "status": {
+            "type": "string",
+            "example": "pending",
+            "description": "Canonical status: created | pending | processing | successful | failed | expired | refunded | reversed"
+          },
+          "customer": {
+            "type": "object",
+            "example": {
+              "phone_number": "+265991234567"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "example": {
+              "order_id": "ORD-123"
+            }
+          },
+          "payment_instruction": {
+            "type": "object",
+            "description": "Provider payment instruction (e.g. USSD string, STK reference); null when provider is purely async",
+            "example": null
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "collection_id",
+          "integrator_id",
+          "market",
+          "rail",
+          "amount",
+          "currency",
+          "reference",
+          "status",
+          "customer",
+          "created_at",
+          "updated_at",
+          "expires_at"
+        ]
+      },
+      "CreateRefundRequestDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Refund amount in minor units; must equal the original collection amount (v1 full refunds only)",
+            "example": 5000
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "RefundResponseDto": {
+        "type": "object",
+        "properties": {
+          "refund_id": {
+            "type": "string",
+            "example": "a1b2c3d4-..."
+          },
+          "collection_id": {
+            "type": "string",
+            "example": "e5f6g7h8-..."
+          },
+          "amount": {
+            "type": "number",
+            "example": 5000,
+            "description": "Amount in minor units"
+          },
+          "currency": {
+            "type": "string",
+            "example": "MWK"
+          },
+          "status": {
+            "type": "string",
+            "example": "requested",
+            "description": "Refund status: requested | pending | successful | failed"
+          },
+          "requested_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "resolved_at": {
+            "type": "object",
+            "nullable": true,
+            "description": "Set on successful or failed transition"
+          }
+        },
+        "required": [
+          "refund_id",
+          "collection_id",
+          "amount",
+          "currency",
+          "status",
+          "requested_at"
+        ]
+      },
+      "ResolveRetailRateDto": {
+        "type": "object",
+        "properties": {
+          "market_code": {
+            "type": "string",
+            "description": "Market code identifying the corridor, e.g. KE_USDT_KES"
+          },
+          "source_asset": {
+            "type": "string",
+            "description": "Source crypto asset, e.g. USDT, USDC"
+          },
+          "fiat_currency": {
+            "type": "string",
+            "description": "Target fiat currency, e.g. KES, NGN, GHS"
+          },
+          "payout_rail": {
+            "type": "string",
+            "description": "Payout rail, e.g. MOBILE_MONEY, BANK_TRANSFER"
+          }
+        },
+        "required": [
+          "market_code",
+          "source_asset",
+          "fiat_currency",
+          "payout_rail"
+        ]
+      },
+      "CreateQuoteDto": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "Market code for the offramp corridor (e.g. KE, NG)"
+          },
+          "source_asset": {
+            "type": "string",
+            "description": "Source crypto asset symbol (e.g. USDC, USDT)"
+          },
+          "source_amount": {
+            "type": "string",
+            "description": "Amount of source asset to convert (decimal string)"
+          },
+          "payout_method": {
+            "type": "string",
+            "enum": [
+              "MOBILE_MONEY",
+              "BANK_TRANSFER"
+            ],
+            "description": "Payout method"
+          },
+          "beneficiary_id": {
+            "type": "string",
+            "description": "Beneficiary ID to receive the payout"
+          },
+          "sortField": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "market",
+          "source_asset",
+          "source_amount",
+          "payout_method",
+          "beneficiary_id"
+        ]
+      },
+      "CommitRetailPayoutDto": {
+        "type": "object",
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "Quote ID to commit into a transaction"
+          },
+          "beneficiary_id": {
+            "type": "string",
+            "description": "Beneficiary ID to receive the payout"
+          },
+          "otp_token": {
+            "type": "string",
+            "description": "OTP token for step-up authentication if required"
+          }
+        },
+        "required": [
+          "quote_id",
+          "beneficiary_id"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/v1/api/autoconvert/me": {
+      "get": {
+        "operationId": "AutoconvertController_getAutoconvertSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get the autoconvert summary for the authenticated user",
+        "tags": [
+          "Autoconvert"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/autoconvert/credits": {
+      "get": {
+        "operationId": "AutoconvertController_listCredits",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List autoconvert credits for the authenticated user",
+        "tags": [
+          "Autoconvert"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/autoconvert/credits/{creditId}": {
+      "get": {
+        "operationId": "AutoconvertController_getCredit",
+        "parameters": [
+          {
+            "name": "creditId",
+            "required": true,
+            "in": "path",
+            "description": "Autoconvert credit ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get an autoconvert credit by ID",
+        "tags": [
+          "Autoconvert"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/beneficiaries": {
+      "get": {
+        "operationId": "BeneficiaryController_listBeneficiaries",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List beneficiaries for the authenticated user",
+        "tags": [
+          "Beneficiaries"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      },
+      "post": {
+        "operationId": "BeneficiaryController_createBeneficiary",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBeneficiaryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad request — validation failure"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a payout beneficiary",
+        "tags": [
+          "Beneficiaries"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/beneficiaries/{beneficiaryId}": {
+      "get": {
+        "operationId": "BeneficiaryController_getBeneficiary",
+        "parameters": [
+          {
+            "name": "beneficiaryId",
+            "required": true,
+            "in": "path",
+            "description": "Beneficiary ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a beneficiary by ID",
+        "tags": [
+          "Beneficiaries"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      },
+      "patch": {
+        "operationId": "BeneficiaryController_updateBeneficiary",
+        "parameters": [
+          {
+            "name": "beneficiaryId",
+            "required": true,
+            "in": "path",
+            "description": "Beneficiary ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBeneficiaryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Bad request — validation failure"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a beneficiary",
+        "tags": [
+          "Beneficiaries"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      },
+      "delete": {
+        "operationId": "BeneficiaryController_deactivateBeneficiary",
+        "parameters": [
+          {
+            "name": "beneficiaryId",
+            "required": true,
+            "in": "path",
+            "description": "Beneficiary ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Deactivate a beneficiary",
+        "tags": [
+          "Beneficiaries"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/checkout/sessions": {
+      "post": {
+        "operationId": "CheckoutSessionsController_createSession",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCheckoutSessionRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutSessionResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid market or currency mismatch"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a hosted checkout session",
+        "tags": [
+          "Checkout"
+        ]
+      }
+    },
+    "/v1/checkout/sessions/{id}": {
+      "get": {
+        "operationId": "CheckoutSessionsController_getSessionById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Checkout session UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutSessionResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Session not found or not owned by integrator"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a checkout session by ID (integrator-scoped)",
+        "tags": [
+          "Checkout"
+        ]
+      }
+    },
+    "/v1/collections/markets": {
+      "get": {
+        "operationId": "CollectionsDiscoveryController_listMarkets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MarketResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List markets available to the calling integrator",
+        "tags": [
+          "Collections Discovery"
+        ]
+      }
+    },
+    "/v1/collections/{market}/rails": {
+      "get": {
+        "operationId": "CollectionsDiscoveryController_listRails",
+        "parameters": [
+          {
+            "name": "market",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "MW",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RailResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Market not found or not accessible"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List active rails for a market",
+        "tags": [
+          "Collections Discovery"
+        ]
+      }
+    },
+    "/v1/collections/{market}/rails/{rail}": {
+      "get": {
+        "operationId": "CollectionsDiscoveryController_getRailCapability",
+        "parameters": [
+          {
+            "name": "market",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "MW",
+              "type": "string"
+            }
+          },
+          {
+            "name": "rail",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "mobile_money",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RailCapabilityResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Rail not found or not accessible"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get capability document for a specific rail",
+        "tags": [
+          "Collections Discovery"
+        ]
+      },
+      "post": {
+        "operationId": "CollectionsController_createCollection",
+        "parameters": [
+          {
+            "name": "market",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "MW",
+              "type": "string"
+            }
+          },
+          {
+            "name": "rail",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "mobile_money",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Required; prevents duplicate charges on retry",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollectionRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid market, rail, or customer fields"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Missing Idempotency-Key or amount out of range"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new collection (initiate inbound payment)",
+        "tags": [
+          "Collections"
+        ]
+      }
+    },
+    "/v1/collections/{id}/refund": {
+      "post": {
+        "operationId": "CollectionsRefundController_refundCollection",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Collection UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Required; prevents duplicate refunds on retry",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRefundRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefundResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Collection not found"
+          },
+          "422": {
+            "description": "Refund not allowed — wrong collection state, rail does not support refunds, insufficient balance, or partial refund attempted"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Refund a completed collection",
+        "tags": [
+          "Collections"
+        ]
+      }
+    },
+    "/v1/collections": {
+      "get": {
+        "operationId": "CollectionsController_listCollections",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created",
+                "pending",
+                "processing",
+                "successful",
+                "failed",
+                "expired",
+                "refunded",
+                "reversed"
+              ]
+            }
+          },
+          {
+            "name": "from_date",
+            "required": false,
+            "in": "query",
+            "description": "ISO 8601 date string",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to_date",
+            "required": false,
+            "in": "query",
+            "description": "ISO 8601 date string",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reference",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "required": false,
+            "in": "query",
+            "description": "Cursor for next page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List collections for the authenticated integrator",
+        "tags": [
+          "Collections"
+        ]
+      }
+    },
+    "/v1/collections/{id}": {
+      "get": {
+        "operationId": "CollectionsController_getCollection",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Collection UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Collection not found or not owned by integrator"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a single collection by ID",
+        "tags": [
+          "Collections"
+        ]
+      }
+    },
+    "/v1/api/markets/routes": {
+      "get": {
+        "operationId": "MarketsController_listSupportedRetailRoutes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List supported retail offramp routes",
+        "tags": [
+          "Markets"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/markets/sources": {
+      "get": {
+        "operationId": "MarketsController_listActiveSources",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List active rate sources",
+        "tags": [
+          "Markets"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/markets/rates": {
+      "get": {
+        "operationId": "MarketsController_listRates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List available market rate records",
+        "tags": [
+          "Markets"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/markets/resolve-rate": {
+      "post": {
+        "operationId": "MarketsController_resolveRetailRate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveRetailRateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Bad request — validation failure"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Resolve the locked retail offramp rate for a supported corridor",
+        "tags": [
+          "Markets"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/routes": {
+      "get": {
+        "operationId": "RetailOfframpController_getRoutes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "page"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "market",
+                          "fiat_currency",
+                          "source_asset",
+                          "network",
+                          "payout_method",
+                          "enabled"
+                        ],
+                        "properties": {
+                          "market": {
+                            "type": "string",
+                            "description": "Destination market code."
+                          },
+                          "fiat_currency": {
+                            "type": "string",
+                            "description": "Local currency paid to the recipient."
+                          },
+                          "source_asset": {
+                            "type": "string",
+                            "description": "Stablecoin used to fund the send."
+                          },
+                          "network": {
+                            "type": "string",
+                            "description": "Network for the source asset."
+                          },
+                          "payout_method": {
+                            "type": "string",
+                            "enum": [
+                              "MOBILE_MONEY",
+                              "BANK_TRANSFER"
+                            ]
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "page": {
+                      "type": "object",
+                      "required": [
+                        "next_cursor",
+                        "has_more"
+                      ],
+                      "properties": {
+                        "next_cursor": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "has_more": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "market": "MW",
+                      "fiat_currency": "MWK",
+                      "source_asset": "USDT",
+                      "network": "TRON",
+                      "payout_method": "MOBILE_MONEY",
+                      "enabled": true
+                    }
+                  ],
+                  "page": {
+                    "next_cursor": null,
+                    "has_more": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List available retail offramp routes",
+        "tags": [
+          "Offramp"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ],
+        "description": "Lists available send routes by market, fiat currency, source asset, network, and payout method. Use this before creating a quote to choose the route you want to offer. The example is illustrative."
+      }
+    },
+    "/v1/api/transactions": {
+      "get": {
+        "operationId": "RetailOfframpController_listTransactions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List retail payout transactions for the authenticated user",
+        "tags": [
+          "Offramp"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/quotes": {
+      "post": {
+        "operationId": "RetailOfframpController_createQuote",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateQuoteDto"
+              },
+              "example": {
+                "market": "KE",
+                "source_asset": "USDC",
+                "source_amount": "100.00",
+                "payout_method": "MOBILE_MONEY",
+                "beneficiary_id": "5d467a79-094b-4198-9401-719c90b32026"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "quote_id": {
+                          "type": "string",
+                          "example": "b48ea8d3-5d41-4105-b781-27e7fa232026"
+                        },
+                        "market": {
+                          "type": "string",
+                          "example": "KE"
+                        },
+                        "source_asset": {
+                          "type": "string",
+                          "example": "USDC"
+                        },
+                        "source_amount": {
+                          "type": "string",
+                          "example": "100.00"
+                        },
+                        "fiat_currency": {
+                          "type": "string",
+                          "example": "KES"
+                        },
+                        "quoted_payout_amount": {
+                          "type": "string",
+                          "example": "13050.00"
+                        },
+                        "quoted_rate": {
+                          "type": "string",
+                          "example": "130.50"
+                        },
+                        "payout_method": {
+                          "type": "string",
+                          "example": "MOBILE_MONEY"
+                        },
+                        "expires_at": {
+                          "type": "string",
+                          "example": "2026-12-05T12:01:30.000Z"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "quote_id": "b48ea8d3-5d41-4105-b781-27e7fa232026",
+                    "market": "KE",
+                    "source_asset": "USDC",
+                    "source_amount": "100.00",
+                    "fiat_currency": "KES",
+                    "quoted_payout_amount": "13050.00",
+                    "quoted_rate": "130.50",
+                    "payout_method": "MOBILE_MONEY",
+                    "expires_at": "2026-12-05T12:01:30.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a retail offramp quote",
+        "tags": [
+          "Offramp"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ],
+        "description": "Quotes a conversion for a recipient and a supported route. Check the amount and expiration before committing the send. Rates shown in examples are illustrative."
+      }
+    },
+    "/v1/api/transactions/commit": {
+      "post": {
+        "operationId": "RetailOfframpController_commitTransaction",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Use a unique key for this action. Reuse it with the same body when retrying."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommitRetailPayoutDto"
+              },
+              "example": {
+                "quote_id": "b48ea8d3-5d41-4105-b781-27e7fa232026",
+                "beneficiary_id": "5d467a79-094b-4198-9401-719c90b32026"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Commit a retail payout transaction from an accepted quote",
+        "tags": [
+          "Offramp"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ],
+        "description": "Commits an unexpired quote and reserves liquidity. Track the returned transaction ID to confirm the outcome."
+      }
+    },
+    "/v1/api/transactions/{transactionId}": {
+      "get": {
+        "operationId": "RetailOfframpController_getTransactionDetail",
+        "parameters": [
+          {
+            "name": "transactionId",
+            "required": true,
+            "in": "path",
+            "description": "Transaction ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get retail payout transaction detail",
+        "tags": [
+          "Offramp"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/inbound-funding": {
+      "get": {
+        "operationId": "OnrampController_listInboundFunding",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List inbound funding events for the authenticated user",
+        "tags": [
+          "Onramp"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    },
+    "/v1/api/integrator/float": {
+      "get": {
+        "operationId": "IntegratorFundingController_getIntegratorFloat",
+        "parameters": [
+          {
+            "name": "currency",
+            "required": false,
+            "in": "query",
+            "description": "Filter by currency code",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "integratorApiKey": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get integrator float balances for the authenticated integrator workspace",
+        "tags": [
+          "Partners Funding"
+        ],
+        "x-eqx-audience": [
+          "integrator"
+        ]
+      }
+    }
+  },
+  "x-eqx-generated": {
+    "source": "eqx-core controller Swagger metadata",
+    "commit": "3a5d84d76d60fc92c1b85d61205b1a131a1599b0",
+    "prefix": "v1"
+  }
+}

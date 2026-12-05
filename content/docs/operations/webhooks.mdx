@@ -1,0 +1,24 @@
+---
+title: "Handle webhooks"
+description: "Verify EQX event authenticity and process deliveries safely."
+type: how-to
+sources:
+  - "specs-v2/004-modules-custody-funding-and-events/005-feature-webhooks-and-events/spec.md"
+---
+
+![A connector carries an event between two systems with a return path](/illustrations/webhook-delivery.webp)
+
+## Set up your webhook URL
+
+EQX sends outbound events to your configured webhook URL. The developer API currently has no endpoints to create, update, delete, or list webhook subscriptions. Ask EQX about configuring your URL and signing secret when you [request sandbox access](/docs/quickstart#before-you-begin).
+
+See the [Webhook API reference](/reference/webhooks) for subscription operation availability.
+
+## Handle a delivery
+
+1. Preserve the raw HTTP body before parsing JSON.
+2. Compute a hex HMAC-SHA256 over the raw body with the signing secret configured for your endpoint. Compare it with `X-EQX-Signature` using a constant-time comparison after checking the encoding and length.
+3. Make the handler idempotent for the resource and state transition. The sender includes `event`, `entity_id`, and `attempt_number`. The attempt number can change across retries, so avoid using it as a deduplication key. Return success after durably accepting the delivery.
+4. Reconcile ambiguous or out-of-order events by fetching the resource from the API.
+
+See the [event catalog](/docs/operations/events) for active and planned events.

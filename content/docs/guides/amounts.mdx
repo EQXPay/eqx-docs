@@ -1,0 +1,12 @@
+---
+title: "Amounts and precision"
+description: "Choose the correct money representation for each operation."
+type: explanation
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+  - "specs-v2/GLOSSARY.md"
+---
+
+Use decimal strings for fields such as `source_amount`. Receive creation and checkout take integer minor units. Verify the currency exponent before converting and keep the original amount and currency for reconciliation. For on-chain funding, verify the network and token contract as well as the asset symbol.
+
+Continue with [Receive payments](/docs/guides/receive-money).

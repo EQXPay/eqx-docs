@@ -1,3 +1,10 @@
-.mintlify/
 node_modules/
+.next/
+.source/
+.env*
+!.env.example
+test-results/
+playwright-report/
 .DS_Store
+next-env.d.ts
+*.tsbuildinfo
