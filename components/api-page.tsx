@@ -115,6 +115,9 @@ function EndpointLayout({ details, examples, playground }: {
             </p>
           </>
         )}
+        <p className="eqx-examples-note not-prose">
+          <Link href="/docs/operations/environments">Production and sandbox URLs</Link>
+        </p>
         {examples}
       </aside>
     </div>

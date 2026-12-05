@@ -42,6 +42,18 @@ test('API reference renders parameters and a copyable request', async ({ page })
   await expect(page.locator('main')).toContainText('Authorization');
 });
 
+test('the API reference links to the defined environment URLs without activating them in the playground', async ({ page }) => {
+  await page.goto('/reference');
+  const console = page.getByRole('complementary', { name: 'Request and response' });
+  await console.getByRole('button', { name: 'Try in Playground' }).click();
+  await expect(console.getByLabel('Sandbox base URL')).toHaveValue('');
+  await console.getByRole('link', { name: 'Production and sandbox URLs' }).click();
+  await expect(page).toHaveURL(/\/docs\/operations\/environments$/);
+  await expect(page.getByRole('row', { name: 'Production https://api.eqxpay.io' })).toBeVisible();
+  await expect(page.getByRole('row', { name: 'Sandbox https://sandbox.api.eqxpay.io' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('These hostnames do not resolve in public DNS');
+});
+
 test('the request schema toolbar fits a 320px screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto('/reference/sends/createquote');
