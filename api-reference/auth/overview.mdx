@@ -28,4 +28,6 @@ The Auth API handles the full authentication lifecycle — login with email OTP 
 4. Call `POST /v1/api/auth/refresh` to obtain a new access token before expiry.
 5. Call `POST /v1/api/auth/logout` to invalidate the refresh token on sign-out.
 
+The dashboard uses the `v2/auth` sign-in surface, which adds password reset and lost-authenticator recovery. See [Sign-in flow (v2)](/api-reference/auth/v2-sign-in-flow).
+
 See [Authentication](/authentication) for how to attach tokens to API requests.
