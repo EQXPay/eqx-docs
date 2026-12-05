@@ -1,0 +1,60 @@
+---
+title: Treasury
+description: What a Treasury workspace is, the Collection and Yield LP subtypes, how the liquidity pool works and how each subtype settles
+---
+
+A **Treasury** workspace is the account type for external partners on EQX: businesses that connect over the API and funders that supply local-currency liquidity. Every Treasury workspace has one **subtype**, set at onboarding. Changing it later needs an EQX admin.
+
+| | **Collection** | **Yield LP** |
+|---|---|---|
+| Core activity | Collect local currency from customers (receives) and pay stablecoin out to recipients (sends) | Fund the pool in local currency and earn yield |
+| Pool visibility | None. The pool is infrastructure behind your sends | Yes: pool share, yield earned and lock status |
+| Settles in | Stablecoin (USDT or USDC) to your crypto wallet | Local currency (for example MWK) to your bank account |
+| Settlement trigger | Scheduled, weekly (Monday) | Manual or automatic once a tranche's lock period ends |
+| Lock period | None | Per tranche |
+| Team roles | `ADMIN`, `FINANCE`, `DEVELOPER` | `ADMIN`, `FINANCE` |
+
+<Note>
+  Older material calls these an Integrator (Collection) and a Liquidity Provider (Yield LP). The wire value of the Yield subtype is `YIELD`; "Yield LP" is the display name.
+</Note>
+
+## Collection workspaces
+
+A Collection workspace uses the API to move money in both directions:
+
+- **Receives** bring local currency in from your customers, through a market and payment rail such as mobile money. See [Collections](/concepts/collections) and [Checkout](/concepts/checkout).
+- **Sends** pay recipients out. You deposit USDT or USDC, request a quote, and on commit the stablecoin is debited while EQX draws local currency from the liquidity pool to pay the recipient. See [Payouts](/concepts/payouts).
+
+You never see the pool. Your weekly settlement converts net local-currency collections at the live rate at settlement time into stablecoin and sends it to your wallet. The conversion rate risk sits with EQX and is not shown as a preview.
+
+## Yield LP workspaces
+
+A Yield LP funds the pool and earns yield on that position. Each funding action is a **tranche** with its own lock period and yield accrual, so a workspace normally holds several tranches over time.
+
+A tranche moves through four statuses:
+
+1. `LOCKED` after funding.
+2. `UNLOCKED` once the unlock date passes. The unlock date is the funded date plus the lock period in days.
+3. `PENDING_SETTLEMENT` after a settlement request is created for it.
+4. `SETTLED` once paid out.
+
+A tranche still locked cannot enter a withdrawal or settlement request. Your pool balance is the sum of the cost basis of every tranche that is not yet `SETTLED` or `WITHDRAWN`, not a single stored number.
+
+## Pool mechanics
+
+The pool is the local-currency liquidity EQX draws on when a Collection workspace commits a send. Yield LPs supply it by funding tranches. Collection workspaces consume it, and their receives replenish it. Only Yield LPs see their share of the pool.
+
+## Settlement types
+
+"Settlement" means the outbound settlement workflow that pays out a workspace's balance. It is not the final stage of a single send, which is called payout completion.
+
+| Workspace | What settles | Paid in | Destination |
+|---|---|---|---|
+| Collection | Net local-currency collections | Stablecoin at the live rate | Crypto wallet |
+| Yield LP | Unlocked tranches and yield | Local currency | Bank account |
+
+Each workspace registers its settlement destination (bank or crypto) before a settlement can be paid.
+
+<Note>
+  Sources: the V3 Treasury subtypes table in the platform glossary (`specs-v2/GLOSSARY.md`), the Yield LP / Tranche entry, and `002/004` partner account types. This page describes concepts only; no endpoint on this page is guaranteed beyond the [API reference](/api-reference/overview).
+</Note>
