@@ -24,7 +24,7 @@ curl --fail-with-body "$EQX_API_BASE/v1/api/routes" \
 
 A successful response returns HTTP 200. Check the items in `data` for a route that matches your market, source asset, and payout method. If no route matches, confirm that it is enabled for your sandbox workspace.
 
-To run the same request in your browser, open **Try in Playground** on [List send routes](/reference/sends/getroutes). If prompted, enter your issued HTTPS sandbox base URL, then use your sandbox key. The browser sends the request directly to the sandbox, which must allow requests from the documentation origin.
+To run the same request in your browser, select **Sandbox** on [List send routes](/reference/sends/getroutes), then open **Try in Playground** and enter your sandbox key. The browser sends the request directly to the displayed sandbox URL. If EQX issued a different URL for your workspace, use the terminal command with that URL instead.
 
 ## Resolve an error
 
