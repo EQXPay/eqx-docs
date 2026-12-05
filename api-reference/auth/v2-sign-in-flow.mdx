@@ -1,0 +1,79 @@
+---
+title: "Sign-in flow (v2)"
+description: "The v2 sign-in surface used by the EQX dashboard: login, email code or authenticator code, 2FA setup, password reset and lost-access recovery"
+---
+
+The `v2/auth` endpoints power the dashboard sign-in screens. The `v1` endpoints listed in the [Auth overview](/api-reference/auth/overview) stay available; v2 differs in how a login challenge is handed back and in the extra recovery endpoints.
+
+<Note>
+  The docs version label (`v2.5`) is the version of this documentation. It is unrelated to the `v1` / `v2` path segments on the auth endpoints.
+</Note>
+
+<Note>
+  These v2 endpoints are not yet part of the generated `openapi.json`, so this page is authored by hand. Paths, fields and status codes below come from the `eqx-core` auth controller (`libs/modules/eqx-auth/.../auth-v2.controller.ts` and its DTOs). They are not rendered with the interactive playground.
+</Note>
+
+## Flow
+
+1. `POST /v2/auth/login` with email and password. The response names the next step: `totp` (the user has Google Authenticator) or `email_otp` (a code was emailed).
+2. Complete the step with `POST /v2/auth/verify-totp` or `POST /v2/auth/verify-otp`, sending the `challenge_id` from step 1 and the 6-digit `code`. Success returns `access_token`, `refresh_token` and `user`.
+3. First login only: a user without an authenticator calls `GET /v2/auth/authenticator` (Bearer token) for the setup secret and QR code URL, then `POST /v2/auth/authenticator/confirm` with the first `code`. This returns tokens and is mandatory before the dashboard is reachable for Treasury and Admin users.
+4. Use `POST /v1/api/auth/refresh` and `POST /v1/api/auth/logout` to rotate and revoke tokens, as described in the [Auth overview](/api-reference/auth/overview).
+
+## Endpoints
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| `POST` | `/v2/auth/login` | none | Check credentials and create a second-factor challenge |
+| `POST` | `/v2/auth/request-otp` | none | Resend the email code for an active challenge |
+| `POST` | `/v2/auth/verify-otp` | none | Verify the email code and receive tokens |
+| `POST` | `/v2/auth/verify-totp` | none | Verify the authenticator code and receive tokens |
+| `GET` | `/v2/auth/authenticator` | Bearer | Start authenticator setup |
+| `POST` | `/v2/auth/authenticator/confirm` | Bearer | Confirm the first code and receive tokens |
+| `POST` | `/v2/auth/forgot-password` | none | Request a password reset email |
+| `POST` | `/v2/auth/reset-password` | none | Set a new password with a reset token |
+| `POST` | `/v2/auth/authenticator/recovery-request` | none | Ask support to recover a lost authenticator |
+
+## Login
+
+```http
+POST /v2/auth/login
+```
+
+```json
+{ "email": "user@example.com", "password": "..." }
+```
+
+Returns `201` with:
+
+```json
+{ "next": "totp", "challenge_id": "..." }
+```
+
+`next` is `totp` or `email_otp`. The challenge always lives for 5 minutes; `expires_in_minutes`, which `v1` accepts, is ignored on v2. Invalid credentials return `401`.
+
+## Verify a code
+
+`POST /v2/auth/verify-otp` and `POST /v2/auth/verify-totp` take:
+
+```json
+{ "challenge_id": "...", "code": "123456" }
+```
+
+Success returns `201` with `access_token`, `refresh_token` and `user`. Failures return `401` with `code` set to `otp_invalid` or `otp_expired` (email code), or `totp_invalid` (authenticator code).
+
+`POST /v2/auth/request-otp` takes `{ "challenge_id": "..." }`, returns `201` with `{ "expires_at": ... }`, `401` if the challenge is unknown, expired or not an email challenge, and `429` once the maximum number of resends for the session is reached.
+
+## Authenticator setup
+
+`GET /v2/auth/authenticator` (Bearer) returns the setup secret and QR code URL. `POST /v2/auth/authenticator/confirm` (Bearer) takes `{ "code": "123456" }` (exactly six digits) and returns `201` with `access_token`, `refresh_token` and `user`. A missing token or a wrong code returns `401`.
+
+## Forgot password and reset
+
+`POST /v2/auth/forgot-password` takes `{ "email": "..." }` and always returns `200` with `{ "message": "reset_link_sent" }`, whether or not the email is registered.
+
+`POST /v2/auth/reset-password` takes `{ "token": "...", "new_password": "..." }` (at least 8 characters) and returns `200` with `{ "message": "password_reset_success" }`. An invalid reset token returns `401` with `code: "reset_token_invalid"`.
+
+## Lost authenticator
+
+`POST /v2/auth/authenticator/recovery-request` takes `{ "challenge_id": "..." }` from a login that returned `next: "totp"`. It creates a manual recovery request for support and returns `200` with a message that support will contact the account email within 24 hours. Repeating the call while a request is pending does not create a duplicate. An unknown challenge, or one that is not an authenticator challenge, returns `401`.

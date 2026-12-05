@@ -90,6 +90,23 @@
                         ]
                       },
                       {
+                        "group": "Authentication",
+                        "pages": [
+                          "api-reference/auth/overview",
+                          "api-reference/auth/v2-sign-in-flow",
+                          "api-reference/auth/register",
+                          "api-reference/auth/login",
+                          "api-reference/auth/request-otp",
+                          "api-reference/auth/verify-otp",
+                          "api-reference/auth/verify-email-login-otp",
+                          "api-reference/auth/setup-authenticator",
+                          "api-reference/auth/enable-authenticator",
+                          "api-reference/auth/verify-authenticator-login",
+                          "api-reference/auth/refresh",
+                          "api-reference/auth/logout"
+                        ]
+                      },
+                      {
                         "group": "Autoconvert",
                         "pages": [
                           "api-reference/autoconvert/overview",

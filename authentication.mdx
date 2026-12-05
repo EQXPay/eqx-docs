@@ -19,6 +19,12 @@ Tokens are scoped to your integrator workspace. Generate and rotate them from th
 
 ---
 
+## Signing in to the dashboard
+
+Dashboard users sign in with email and password, then a second factor: an email code or a Google Authenticator code. Treasury and Admin users must enable Google Authenticator on their first login before the dashboard opens. Forgotten passwords are reset by email link, and a user who lost their authenticator can request manual recovery from support. The endpoints behind each step are described in [Sign-in flow (v2)](/api-reference/auth/v2-sign-in-flow).
+
+---
+
 ## Idempotency keys
 
 Write operations that create or mutate financial state require an `Idempotency-Key` header:
