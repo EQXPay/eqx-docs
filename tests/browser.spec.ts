@@ -42,6 +42,27 @@ test('API reference renders parameters and a copyable request', async ({ page })
   await expect(page.locator('main')).toContainText('Authorization');
 });
 
+test('the API reference exposes the published version and preserves old endpoint links', async ({ page, request }) => {
+  await page.goto('/reference/sends/createquote');
+  await expect(page).toHaveURL(/\/reference\/v1\/sends\/createquote$/);
+  const version = page.locator('#nd-sidebar').getByRole('combobox', { name: 'API version' });
+  await expect(version).toHaveValue('v1');
+  await expect(version.getByRole('option')).toHaveText(['v1']);
+  await expect(page.getByRole('heading', { name: 'Create a quote', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Endpoint address')).toContainText('/v1/api/quotes');
+  await expect(page.getByRole('complementary', { name: 'Request and response' }).locator('pre').first())
+    .toContainText('https://sandbox.api.eqxpay.io/v1/api/quotes');
+  await expect(page.locator('#nd-sidebar').getByRole('link', { name: /List send routes/ })).toHaveAttribute('href', '/reference/v1/sends/getroutes');
+
+  const markdown = await request.get('/markdown/reference/v1/sends/createquote');
+  expect(markdown.ok()).toBeTruthy();
+  expect(await markdown.text()).toContain('POST /v1/api/quotes');
+  const schema = await request.get('/openapi/v1');
+  expect(schema.ok()).toBeTruthy();
+  expect((await schema.json()).paths['/v1/api/quotes']).toHaveProperty('post');
+  expect((await request.get('/reference/v2/sends/createquote')).status()).toBe(404);
+});
+
 test('API request examples default to Sandbox and the environment dropdown switches URLs', async ({ page }) => {
   await page.goto('/reference/sends/getroutes');
   const requestPanel = page.getByRole('complementary', { name: 'Request and response' });
@@ -192,8 +213,8 @@ test('checkout reference landing lists the developer checkout endpoints', async 
   await expect(page.getByRole('heading', { name: 'Hosted Checkout API' })).toBeVisible();
   const endpoints = page.getByRole('list', { name: 'Checkout endpoints' });
   await expect(endpoints.getByRole('link')).toHaveCount(2);
-  await expect(endpoints.getByRole('link', { name: /Create session/ })).toHaveAttribute('href', '/reference/checkout/createsession');
-  await expect(endpoints.getByRole('link', { name: /Get session by ID/ })).toHaveAttribute('href', '/reference/checkout/getsessionbyid');
+  await expect(endpoints.getByRole('link', { name: /Create session/ })).toHaveAttribute('href', '/reference/v1/checkout/createsession');
+  await expect(endpoints.getByRole('link', { name: /Get session by ID/ })).toHaveAttribute('href', '/reference/v1/checkout/getsessionbyid');
 });
 
 test('the webhook event catalog links to every payload reference', async ({ page }) => {
@@ -305,12 +326,12 @@ test('the primary navigation opens the first endpoint in the sidebar', async ({ 
   const nav = page.getByRole('navigation', { name: 'Documentation sections' });
   await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page');
   await nav.getByRole('link', { name: 'API reference', exact: true }).click();
-  await expect(page).toHaveURL(/\/reference\/sends\/getroutes$/);
+  await expect(page).toHaveURL(/\/reference\/v1\/sends\/getroutes$/);
   await expect(page.getByRole('heading', { name: 'List send routes' })).toBeVisible();
   const sidebar = page.locator('#nd-sidebar');
   await expect(sidebar.getByRole('button', { name: 'Auth', exact: true })).toHaveCount(0);
   await expect(sidebar.getByRole('button', { name: /^(Autoconvert|Checkout|Sends)$/ }).first()).toHaveText('Sends');
-  await expect(sidebar.locator('a[href^="/reference/"]').first()).toHaveAttribute('href', '/reference/sends/getroutes');
+  await expect(sidebar.locator('a[href^="/reference/"]').first()).toHaveAttribute('href', '/reference/v1/sends/getroutes');
   await expect(nav.getByRole('link', { name: 'API reference' })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('banner').getByRole('button', { name: 'Search documentation' })).toBeVisible();
   await page.setViewportSize({ width: 375, height: 900 });

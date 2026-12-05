@@ -3,6 +3,7 @@ import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { completedPayoutDelivery, webhookEvents } from '@/lib/webhook-events';
 import { webhookOperations } from '@/lib/webhook-operations';
+import { ReferenceLayout } from '@/components/reference-layout';
 
 export const metadata = { title: 'Webhook API' };
 
@@ -57,6 +58,10 @@ function PayloadFields({ label, fields }: {
 const sectionOffset = 'scroll-mt-[calc(var(--fd-banner-height)+1rem)]';
 
 export default function WebhookReferencePage() {
+  return <ReferenceLayout><WebhookReference /></ReferenceLayout>;
+}
+
+function WebhookReference() {
   return (
     <DocsPage toc={contents}>
       <DocsTitle>Webhook API</DocsTitle>
