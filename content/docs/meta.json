@@ -1,0 +1,12 @@
+{
+  "title": "Docs",
+  "pages": [
+    "index",
+    "quickstart",
+    "authentication",
+    "guides",
+    "recipes",
+    "operations",
+    "changelog"
+  ]
+}

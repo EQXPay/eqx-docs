@@ -1,0 +1,22 @@
+---
+title: "Receive payments"
+description: "Discover a rail, collect payer details, and confirm the resulting payment."
+type: how-to
+sources:
+  - "specs-v2/008-modules-receives/003-feature-receive-lifecycle/spec.md"
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+## Choose a rail
+
+List markets and find the rails enabled for your workspace. Read the rail capability before presenting the payment form. Use it to determine required payer fields, currency, and amount limits.
+
+![A payment rail leads through a junction to a collection tray](/illustrations/receive-flow.webp)
+
+## Create and track the receive
+
+1. Call [Create a receive](/reference/receives/createcollection) with a unique `Idempotency-Key`. Send the amount in integer minor units, the currency, your reconciliation reference, and the rail's required customer fields.
+2. Store the returned `collection_id`. Display returned payment instructions when present.
+3. Use [Get a receive](/reference/receives/getcollection) to verify the outcome. A browser redirect does not confirm payment. See [Webhooks](/docs/operations/webhooks) for asynchronous processing and use the lookup endpoint when an event is missing.
+
+If you want EQX to host payment entry, use [Hosted checkout](/docs/guides/checkout).

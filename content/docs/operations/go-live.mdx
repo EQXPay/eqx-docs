@@ -1,0 +1,16 @@
+---
+title: "Production checklist"
+description: "Verify your integration before accepting live traffic."
+type: reference
+sources:
+  - "specs-v2/009-modules-frontend-surfaces/007-feature-developer-docs-portal/spec.md"
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+1. Confirm your production routes, limits, and credentials with EQX.
+2. Test successful and rejected operations in the sandbox.
+3. Replay a timed-out write with its original key.
+4. Verify webhook signatures and test duplicate delivery.
+5. Reconcile API records against your application and confirm operational ownership.
+
+[Related reference](/docs/operations/webhooks).

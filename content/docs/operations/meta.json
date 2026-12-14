@@ -1,0 +1,13 @@
+{
+  "title": "Operations",
+  "pages": [
+    "environments",
+    "go-live",
+    "webhooks",
+    "events",
+    "errors",
+    "idempotency",
+    "client-libraries",
+    "ai"
+  ]
+}

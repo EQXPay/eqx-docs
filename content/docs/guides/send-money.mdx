@@ -1,0 +1,23 @@
+---
+title: "Send money"
+description: "Quote a stablecoin conversion and track the resulting local payment."
+type: how-to
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/002-feature-retail-offramp/spec.md"
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+## Before you begin
+
+Confirm your sandbox credentials and [discover an available route](/docs/quickstart). Set up the [recipient](/docs/guides/recipients) and check the amount limits for your route.
+
+## Quote and commit
+
+![Four connected stages of a send](/illustrations/send-flow.webp)
+
+1. Call [Create a quote](/reference/sends/createquote) with the market, source asset, decimal string in `source_amount`, payout method, and `beneficiary_id`.
+2. Check the returned `quoted_payout_amount`, `fiat_currency`, and `expires_at` before confirming the send. A quote does not reserve liquidity.
+3. Before it expires, call [Commit a send](/reference/sends/committransaction) with the `quote_id`, `beneficiary_id`, and a unique `Idempotency-Key`. Commit is the point at which liquidity is reserved. If the request times out, retry the same body with the same key.
+4. Store the returned `transaction_id`. Use [Get a send](/reference/sends/gettransactiondetail) to track the transaction. A successful commit acknowledges the request. Wait for the send state to show the outcome.
+
+See the [send recipe](/docs/recipes/first-send) for a request sequence.

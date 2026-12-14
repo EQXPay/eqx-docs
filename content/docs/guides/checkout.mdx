@@ -1,0 +1,13 @@
+---
+title: "Hosted checkout"
+description: "Redirect your customer to an EQX-hosted payment page."
+type: explanation
+sources:
+  - "specs-v2/009-modules-frontend-surfaces/005-feature-hosted-checkout/spec.md"
+---
+
+Create a session on your server with an amount in integer minor units, currency, market, reconciliation reference, and success URL. Redirect the customer to the returned `checkout_url`. Store the session ID, then verify payment on the server. Treat redirects as customer navigation.
+
+![A payment path passes through a checkout gateway and loops back](/illustrations/hosted-checkout.webp)
+
+See the [Hosted Checkout API](/reference/checkout) for the two session endpoints.

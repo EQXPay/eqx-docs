@@ -1,0 +1,12 @@
+---
+title: "Treasury and settlement"
+description: "Understand Collection and Yield LP workflows."
+type: explanation
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/003-feature-lp-corporate-funding-and-settlement/spec.md"
+  - "specs-v2/GLOSSARY.md"
+---
+
+Collection and Yield LP are separate Treasury workflows. Collection settlement aggregates eligible receives for a workspace and market and settles in the configured stablecoin where enabled. Yield LP workflows account for funded pool participation and use their own withdrawal and settlement process. Pools track total, reserved, and available liquidity. A Treasury settlement destination is the partner’s own destination, distinct from a retail recipient. Treasury-only actions are handled through the authorized workspace.
+
+Continue with [Balances and float](/docs/guides/balances).

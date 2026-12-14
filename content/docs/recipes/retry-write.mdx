@@ -1,0 +1,12 @@
+---
+title: "Recover a timed-out write"
+description: "Verify that a retry does not create a second payment."
+type: tutorial
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+1. Save the intended request and key before issuing a sandbox write.
+2. After an ambiguous transport failure, resend the identical request with the same key.
+3. Compare any returned resource ID with your original record.
+4. Resolve the resource state through the API before asking the customer to try again.
