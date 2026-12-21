@@ -5,7 +5,7 @@ repository: eqx-docs
 type: deployable
 gates:
   # The site is a Fumadocs Next.js app (package.json scripts), not Mintlify: no Mintlify config exists,
-  # so the build gate runs the real site build. Open spec/code conflict, tasks.md T005e.
+  # so the build gate runs the real site build.
   build:
     run:
       - pnpm build
