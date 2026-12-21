@@ -1,0 +1,42 @@
+# The checked-in CI profile for eqx-docs (specs-v2 001/015 OD-2, FR-001, FR-014). The register's reusable
+# workflow, .github/workflows/eqx-ci-gates.yml in EQXPay/eqx-platform, runs each gate's commands after
+# `pnpm install --frozen-lockfile` and reports them as eqx-ci/<gate>.
+repository: eqx-docs
+type: deployable
+gates:
+  # The site is a Fumadocs Next.js app (package.json scripts), not Mintlify: no Mintlify config exists,
+  # so the build gate runs the real site build. Open spec/code conflict, tasks.md T005e.
+  build:
+    run:
+      - pnpm build
+  lint:
+    na: >-
+      eqx-docs defines no lint script; content and a Next.js site build only.
+  typecheck:
+    run:
+      - pnpm typecheck
+  test:
+    run:
+      - pnpm test
+  test_e2e:
+    na: >-
+      The Playwright suite needs installed browsers and a running site, which the gate definition does not
+      provide; it stays a manual run (pnpm test:e2e) until it does.
+  security:
+    run:
+      - pnpm audit
+  deploy_profile:
+    na: >-
+      No deploy target is specified for eqx-docs: rollout belongs to a delivery spec, which EQX does not
+      have (015 inventory rows check-deploy-order and check-staging-deploy).
+  boundary:
+    na: >-
+      eqx-docs holds content and a site shell; no dependency-cruiser configuration exists. Generated files
+      come from eqx-core CI.
+  migration:
+    na: >-
+      eqx-docs runs no database migrations; only eqx-core does (015 FR-005).
+# 015 FR-006: coverage is not measured here.
+coverage:
+  na: >-
+    eqx-docs measures no coverage; a floor is added only with a measured baseline (015 FR-006).
