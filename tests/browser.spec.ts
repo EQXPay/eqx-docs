@@ -3,7 +3,7 @@ import { events as webhookEvents } from '../webhooks/events.json';
 
 test('developer can navigate from the homepage to guides and search', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Send and receive local payments' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Stablecoin and local payments in one API' })).toBeVisible();
   await page.getByRole('link', { name: 'Start building', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Make your first API request', exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/docs\/quickstart$/);
@@ -253,6 +253,86 @@ test('homepage meets automated accessibility checks', async ({ page }) => {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(results.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target) }))).toEqual([]);
 });
+
+test('homepage features link to working guides and show only active webhook events', async ({ page, request }) => {
+  await page.goto('/');
+  for (const name of ['Send money', 'Receive payments', 'Handle webhooks']) {
+    const feature = page.getByRole('region', { name, exact: true });
+    await expect(feature.getByRole('img')).toBeVisible();
+    await expect(feature.getByRole('link')).toHaveCount(2);
+  }
+  const links = page.locator('.home-features a, .home-next a');
+  await expect(links).toHaveCount(9);
+  for (const href of await links.evaluateAll(items => items.map(item => item.getAttribute('href')!))) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  const active = webhookEvents.filter(event => event.status === 'active').map(event => event.event);
+  for (const name of await page.locator('.home-log code').allTextContents()) expect(active).toContain(name);
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`homepage features fit every width and pass contrast checks in ${theme} mode`, async ({ page }) => {
+    const { default: AxeBuilder } = await import('@axe-core/playwright');
+    await page.addInitScript(theme => localStorage.setItem('theme', theme), theme);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(new RegExp(theme));
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const clipped = await page.locator('.home-slip, .home-slip *').evaluateAll(items =>
+        items.filter(item => item.scrollWidth > item.clientWidth + 1 && getComputedStyle(item).display !== 'inline').map(item => item.className));
+      expect(clipped, `${width}px`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width + 1);
+    }
+    const result = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+    expect(result.violations.map(item => item.nodes.map(node => node.failureSummary))).toEqual([]);
+  });
+}
+
+test('search shows a spinner only while results load', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/search?*', async route => { await held; await route.continue(); });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Search documentation' }).click();
+  const dialog = page.getByRole('dialog');
+  const spinner = dialog.getByRole('status', { name: 'Searching' });
+  await expect(dialog.getByRole('combobox')).toBeVisible();
+  await expect(spinner).toHaveCount(0);
+  await dialog.getByRole('combobox').fill('idempotency');
+  await expect(spinner).toBeVisible();
+  await expect(spinner).toHaveCSS('animation-name', 'spin');
+  release();
+  await expect(dialog).toContainText(/idempotency/i, { timeout: 15_000 });
+  await expect(spinner).toHaveCount(0);
+});
+
+test('homepage footer links to the Discord community', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('.portal-footer').getByRole('link', { name: 'Discord community' });
+  await expect(link).toHaveAttribute('href', 'https://discord.com/invite/kXC5jfWs2');
+  await expect(link.locator('svg')).toBeVisible();
+});
+
+for (const [theme, red] of [['light', 'rgb(209, 31, 16)'], ['dark', 'rgb(255, 129, 116)']]) {
+  test(`text links are brand red and readable in ${theme} mode`, async ({ page }) => {
+    const { default: AxeBuilder } = await import('@axe-core/playwright');
+    await page.addInitScript(theme => localStorage.setItem('theme', theme), theme);
+    await page.goto('/');
+    for (const link of await page.locator('.portal-footer-links a').all()) await expect(link).toHaveCSS('color', red);
+    await page.goto('/docs');
+    for (const name of ['Quickstart', 'Send money', 'API reference']) {
+      await expect(page.locator('#nd-page .prose').getByRole('link', { name, exact: true })).toHaveCSS('color', red);
+    }
+    await expect(page.locator('#nd-page h2 a').first()).not.toHaveCSS('color', red);
+    const quickstart = page.locator('#nd-page .prose').getByRole('link', { name: 'Quickstart', exact: true });
+    await expect(quickstart).toHaveCSS('text-decoration-line', 'none');
+    await quickstart.hover();
+    await expect(quickstart).toHaveCSS('text-decoration-line', 'underline');
+    await page.mouse.move(0, 0);
+    const result = await new AxeBuilder({ page }).include('#nd-page').withRules(['color-contrast']).analyze();
+    expect(result.violations.map(item => item.nodes.map(node => node.failureSummary))).toEqual([]);
+  });
+}
 
 test('monochrome branding loads in dark and light themes', async ({ page }) => {
   await page.goto('/');
