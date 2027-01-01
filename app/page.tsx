@@ -1,34 +1,54 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { ReceiveVisual, SendVisual, WebhookVisual } from '@/components/home-visuals';
+import { communityUrl, DiscordIcon } from '@/lib/layout';
 
-const sections = [
+const features = [
   {
-    id: 'payments',
-    title: 'Payment flows',
+    id: 'send',
+    title: 'Send money',
+    text: 'Quote a stablecoin amount, commit it, and EQX pays your recipient in local currency. Track each send until it completes.',
     links: [
-      { title: 'Send money', text: 'Quote and track a local payout.', href: '/docs/guides/send-money' },
-      { title: 'Receive payments', text: 'Accept local payments or use hosted checkout.', href: '/docs/guides/receive-money' },
-      { title: 'Fund your workspace', text: 'Track stablecoin deposits and balances.', href: '/docs/guides/deposits' },
+      { title: 'Send money guide', href: '/docs/guides/send-money' },
+      { title: 'Make a first send', href: '/docs/recipes/first-send' },
     ],
+    visual: <SendVisual />,
   },
   {
-    id: 'integration',
-    title: 'Integration essentials',
+    id: 'receive',
+    title: 'Receive payments',
+    text: 'Collect local payments through the API with your own form, or redirect customers to a checkout page that EQX hosts.',
     links: [
-      { title: 'Handle webhooks', text: 'Verify signatures and reconcile payments.', href: '/docs/operations/webhooks' },
-      { title: 'Integration recipes', text: 'Follow an end-to-end sandbox workflow.', href: '/docs/recipes' },
-      { title: 'Production checklist', text: 'Verify your integration before launch.', href: '/docs/operations/go-live' },
+      { title: 'Receive payments guide', href: '/docs/guides/receive-money' },
+      { title: 'Use hosted checkout', href: '/docs/guides/checkout' },
     ],
+    visual: <ReceiveVisual />,
   },
+  {
+    id: 'webhooks',
+    title: 'Handle webhooks',
+    text: 'EQX posts an event to your server when a payment changes state. Verify the signature, then reconcile against the API.',
+    links: [
+      { title: 'Webhook guide', href: '/docs/operations/webhooks' },
+      { title: 'Event catalog', href: '/docs/operations/events' },
+    ],
+    visual: <WebhookVisual />,
+  },
+];
+
+const nextSteps = [
+  { title: 'Fund your workspace', text: 'Track stablecoin deposits and balances.', href: '/docs/guides/deposits' },
+  { title: 'Integration recipes', text: 'Follow an end-to-end sandbox workflow.', href: '/docs/recipes' },
+  { title: 'Production checklist', text: 'Verify your integration before launch.', href: '/docs/operations/go-live' },
 ];
 
 export default function Home() {
   return <main className="portal" id="portal-main">
       <section className="portal-hero">
         <div className="portal-intro">
-          <h1>Send and receive local payments</h1>
-          <p>Fund your workspace with stablecoins, send local payouts, and accept payments through hosted checkout.</p>
+          <h1>Stablecoin and local payments in one API</h1>
+          <p>Build with EQX Pay to collect local payments, convert funds, and pay out to bank accounts and mobile money.</p>
           <div className="portal-actions">
             <Link className="cta-primary" href="/docs/quickstart">Start building <ArrowRight size={17} /></Link>
             <Link className="cta-secondary" href="/reference">API reference</Link>
@@ -44,23 +64,34 @@ export default function Home() {
           preload
         />
       </section>
-      <div className="portal-directory">
-        {sections.map(({ id, title, links }) => (
-          <section key={id} aria-labelledby={id}>
-            <h2 id={id}>{title}</h2>
-            <ul>
-              {links.map(({ href, title, text }) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <div><strong>{title}</strong><p>{text}</p></div>
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+      <div className="home-features">
+        {features.map(({ id, title, text, links, visual }) => (
+          <section key={id} className="home-feature" aria-labelledby={id}>
+            <div className="home-feature-copy">
+              <h2 id={id}>{title}</h2>
+              <p>{text}</p>
+              <ul>
+                {links.map(({ title, href }) => (
+                  <li key={href}><Link href={href}>{title} <ArrowRight size={16} aria-hidden="true" /></Link></li>
+                ))}
+              </ul>
+            </div>
+            {visual}
           </section>
         ))}
       </div>
-      <footer className="portal-footer"><img src="/brand/eqx-mono-wordmark.png" alt="EQX Pay" width="124" /><a href="mailto:support@eqx.com">Integration support</a><a href="https://status.eqxpay.io">Platform status</a></footer>
+      <nav className="home-next" aria-label="Next steps">
+        {nextSteps.map(({ title, text, href }) => (
+          <Link key={href} href={href}><strong>{title}</strong><span>{text}</span></Link>
+        ))}
+      </nav>
+      <footer className="portal-footer">
+        <img src="/brand/eqx-mono-wordmark.png" alt="EQX Pay" width="124" />
+        <div className="portal-footer-links">
+          <a href="mailto:support@eqx.com">Integration support</a>
+          <a href="https://status.eqxpay.io">Platform status</a>
+          <a href={communityUrl} target="_blank" rel="noreferrer"><DiscordIcon /> Discord community</a>
+        </div>
+      </footer>
   </main>;
 }
