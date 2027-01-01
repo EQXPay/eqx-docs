@@ -1,0 +1,254 @@
+[
+  {
+    "path": "/v1/api/autoconvert/me",
+    "method": "get",
+    "title": "Get the autoconvert summary for the authenticated user",
+    "slug": "autoconvert/getautoconvertsummary",
+    "label": "Autoconvert",
+    "group": "autoconvert",
+    "description": "GET /v1/api/autoconvert/me"
+  },
+  {
+    "path": "/v1/api/autoconvert/credits",
+    "method": "get",
+    "title": "List autoconvert credits for the authenticated user",
+    "slug": "autoconvert/listcredits",
+    "label": "Autoconvert",
+    "group": "autoconvert",
+    "description": "GET /v1/api/autoconvert/credits"
+  },
+  {
+    "path": "/v1/api/autoconvert/credits/{creditId}",
+    "method": "get",
+    "title": "Get an autoconvert credit by ID",
+    "slug": "autoconvert/getcredit",
+    "label": "Autoconvert",
+    "group": "autoconvert",
+    "description": "GET /v1/api/autoconvert/credits/{creditId}"
+  },
+  {
+    "path": "/v1/api/beneficiaries",
+    "method": "get",
+    "title": "List beneficiaries for the authenticated user",
+    "slug": "recipients/listbeneficiaries",
+    "label": "Recipients",
+    "group": "recipients",
+    "description": "GET /v1/api/beneficiaries"
+  },
+  {
+    "path": "/v1/api/beneficiaries",
+    "method": "post",
+    "title": "Create a recipient",
+    "slug": "recipients/createbeneficiary",
+    "label": "Recipients",
+    "group": "recipients",
+    "description": "POST /v1/api/beneficiaries"
+  },
+  {
+    "path": "/v1/api/beneficiaries/{beneficiaryId}",
+    "method": "get",
+    "title": "Get a beneficiary by ID",
+    "slug": "recipients/getbeneficiary",
+    "label": "Recipients",
+    "group": "recipients",
+    "description": "GET /v1/api/beneficiaries/{beneficiaryId}"
+  },
+  {
+    "path": "/v1/api/beneficiaries/{beneficiaryId}",
+    "method": "patch",
+    "title": "Update a beneficiary",
+    "slug": "recipients/updatebeneficiary",
+    "label": "Recipients",
+    "group": "recipients",
+    "description": "PATCH /v1/api/beneficiaries/{beneficiaryId}"
+  },
+  {
+    "path": "/v1/api/beneficiaries/{beneficiaryId}",
+    "method": "delete",
+    "title": "Deactivate a beneficiary",
+    "slug": "recipients/deactivatebeneficiary",
+    "label": "Recipients",
+    "group": "recipients",
+    "description": "DELETE /v1/api/beneficiaries/{beneficiaryId}"
+  },
+  {
+    "path": "/v1/checkout/sessions",
+    "method": "post",
+    "title": "Create a hosted checkout session",
+    "slug": "checkout/createsession",
+    "label": "Checkout",
+    "group": "checkout",
+    "description": "POST /v1/checkout/sessions"
+  },
+  {
+    "path": "/v1/checkout/sessions/{id}",
+    "method": "get",
+    "title": "Get a checkout session by ID (integrator-scoped)",
+    "slug": "checkout/getsessionbyid",
+    "label": "Checkout",
+    "group": "checkout",
+    "description": "GET /v1/checkout/sessions/{id}"
+  },
+  {
+    "path": "/v1/collections/markets",
+    "method": "get",
+    "title": "List markets available to the calling integrator",
+    "slug": "receives/listmarkets",
+    "label": "Receives",
+    "group": "receives",
+    "description": "GET /v1/collections/markets"
+  },
+  {
+    "path": "/v1/collections/{market}/rails",
+    "method": "get",
+    "title": "List active rails for a market",
+    "slug": "receives/listrails",
+    "label": "Receives",
+    "group": "receives",
+    "description": "GET /v1/collections/{market}/rails"
+  },
+  {
+    "path": "/v1/collections/{market}/rails/{rail}",
+    "method": "get",
+    "title": "Get capability document for a specific rail",
+    "slug": "receives/getrailcapability",
+    "label": "Receives",
+    "group": "receives",
+    "description": "GET /v1/collections/{market}/rails/{rail}"
+  },
+  {
+    "path": "/v1/collections/{market}/rails/{rail}",
+    "method": "post",
+    "title": "Create a receive",
+    "slug": "receives/createcollection",
+    "label": "Receives",
+    "group": "receives",
+    "description": "POST /v1/collections/{market}/rails/{rail}"
+  },
+  {
+    "path": "/v1/collections/{id}/refund",
+    "method": "post",
+    "title": "Refund a completed collection",
+    "slug": "receives/refundcollection",
+    "label": "Receives",
+    "group": "receives",
+    "description": "POST /v1/collections/{id}/refund"
+  },
+  {
+    "path": "/v1/collections",
+    "method": "get",
+    "title": "List receives",
+    "slug": "receives/listcollections",
+    "label": "Receives",
+    "group": "receives",
+    "description": "GET /v1/collections"
+  },
+  {
+    "path": "/v1/collections/{id}",
+    "method": "get",
+    "title": "Get a receive",
+    "slug": "receives/getcollection",
+    "label": "Receives",
+    "group": "receives",
+    "description": "GET /v1/collections/{id}"
+  },
+  {
+    "path": "/v1/api/markets/routes",
+    "method": "get",
+    "title": "List supported retail offramp routes",
+    "slug": "markets/listsupportedretailroutes",
+    "label": "Markets",
+    "group": "markets",
+    "description": "GET /v1/api/markets/routes"
+  },
+  {
+    "path": "/v1/api/markets/sources",
+    "method": "get",
+    "title": "List active rate sources",
+    "slug": "markets/listactivesources",
+    "label": "Markets",
+    "group": "markets",
+    "description": "GET /v1/api/markets/sources"
+  },
+  {
+    "path": "/v1/api/markets/rates",
+    "method": "get",
+    "title": "List available market rate records",
+    "slug": "markets/listrates",
+    "label": "Markets",
+    "group": "markets",
+    "description": "GET /v1/api/markets/rates"
+  },
+  {
+    "path": "/v1/api/markets/resolve-rate",
+    "method": "post",
+    "title": "Resolve the locked retail offramp rate for a supported corridor",
+    "slug": "markets/resolveretailrate",
+    "label": "Markets",
+    "group": "markets",
+    "description": "POST /v1/api/markets/resolve-rate"
+  },
+  {
+    "path": "/v1/api/routes",
+    "method": "get",
+    "title": "List send routes",
+    "slug": "sends/getroutes",
+    "label": "Sends",
+    "group": "sends",
+    "description": "Lists available send routes by market, fiat currency, source asset, network, and payout method. Use this before creating a quote to choose the route you want to offer. The example is illustrative."
+  },
+  {
+    "path": "/v1/api/transactions",
+    "method": "get",
+    "title": "List sends",
+    "slug": "sends/listtransactions",
+    "label": "Sends",
+    "group": "sends",
+    "description": "GET /v1/api/transactions"
+  },
+  {
+    "path": "/v1/api/quotes",
+    "method": "post",
+    "title": "Create a quote",
+    "slug": "sends/createquote",
+    "label": "Sends",
+    "group": "sends",
+    "description": "Quotes a conversion for a recipient and a supported route. Check the amount and expiration before committing the send. Rates shown in examples are illustrative."
+  },
+  {
+    "path": "/v1/api/transactions/commit",
+    "method": "post",
+    "title": "Commit a send",
+    "slug": "sends/committransaction",
+    "label": "Sends",
+    "group": "sends",
+    "description": "Commits an unexpired quote and reserves liquidity. Track the returned transaction ID to confirm the outcome."
+  },
+  {
+    "path": "/v1/api/transactions/{transactionId}",
+    "method": "get",
+    "title": "Get a send",
+    "slug": "sends/gettransactiondetail",
+    "label": "Sends",
+    "group": "sends",
+    "description": "GET /v1/api/transactions/{transactionId}"
+  },
+  {
+    "path": "/v1/api/inbound-funding",
+    "method": "get",
+    "title": "List inbound funding events for the authenticated user",
+    "slug": "onramp/listinboundfunding",
+    "label": "Onramp",
+    "group": "onramp",
+    "description": "GET /v1/api/inbound-funding"
+  },
+  {
+    "path": "/v1/api/integrator/float",
+    "method": "get",
+    "title": "Get integrator float balances for the authenticated integrator workspace",
+    "slug": "partners-funding/getintegratorfloat",
+    "label": "Partners Funding",
+    "group": "partners-funding",
+    "description": "GET /v1/api/integrator/float"
+  }
+]

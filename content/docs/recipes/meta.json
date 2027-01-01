@@ -1,0 +1,11 @@
+{
+  "title": "Recipes",
+  "pages": [
+    "index",
+    "first-send",
+    "first-receive",
+    "hosted-checkout",
+    "retry-write",
+    "reconcile-webhooks"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Guides",
+  "pages": [
+    "send-money",
+    "receive-money",
+    "checkout",
+    "recipients",
+    "deposits",
+    "balances",
+    "markets",
+    "amounts",
+    "funding",
+    "autoconvert",
+    "refunds",
+    "treasury"
+  ]
+}

@@ -1,0 +1,22 @@
+---
+title: "API errors"
+description: "Interpret HTTP errors and recover safely."
+type: reference
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+Inspect `error.code` and `error.retryable`. Validation failures require a corrected request. Keep `request_id` and `correlation_id` for troubleshooting when present. For HTTP 401, verify the credential and environment. For HTTP 429, respect any Retry-After header and back off.
+
+[Related reference](/docs/operations/idempotency).
+
+| Response | What to do |
+| --- | --- |
+| 400 or 422 | Review the request body and required headers. The reference shows endpoint-specific requirements. |
+| 401 | Check the environment, credential type, and whether the credential is active. |
+| 403 | Confirm the credential has access to the workspace and operation. |
+| 404 | Check the identifier and active workspace before attempting to create a replacement. |
+| 409 | Check the machine-readable code. An in-flight write and a conflicting use of the same key require different handling. |
+| 429 | Back off before retrying. Respect `Retry-After` if the response supplies it. |
+
+For an ambiguous write outcome, keep the same idempotency key and request body, and verify the resource before issuing a replacement.

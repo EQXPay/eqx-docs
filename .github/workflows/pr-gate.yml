@@ -1,0 +1,19 @@
+# eqx-docs PR gate: calls the register's single gate definition
+# (specs-v2/001-modules-platform-and-governance/015-feature-ci-gates-and-conformance
+# FR-009, FR-012, OD-3, OD-5), pinned to an eqx-platform main SHA (OD-3).
+name: pr-gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  eqx-ci-gates:
+    uses: EQXPay/eqx-platform/.github/workflows/eqx-ci-gates.yml@c9a055d95c895fbf4ec22ab9b767aa31630c57f1
+    with:
+      register_sha: c9a055d95c895fbf4ec22ab9b767aa31630c57f1
+    secrets:
+      EQX_CONFORMANCE_APP_ID: ${{ secrets.EQX_CONFORMANCE_APP_ID }}
+      EQX_CONFORMANCE_APP_KEY: ${{ secrets.EQX_CONFORMANCE_APP_KEY }}

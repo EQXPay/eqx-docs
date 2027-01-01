@@ -1,0 +1,27 @@
+---
+title: "Make a first send"
+description: "Create a quote and commit one sandbox send."
+type: tutorial
+sources:
+  - "specs-v2/002-modules-money-movement-and-accounting/002-feature-retail-offramp/spec.md"
+  - "specs-v2/002-modules-money-movement-and-accounting/007-feature-api-contracts/spec.md"
+---
+
+Use a sandbox key and an existing recipient. Replace `RECIPIENT_ID` with the recipient ID for the chosen corridor.
+
+```bash
+curl --fail-with-body -X POST "$EQX_API_BASE/v1/api/quotes" \
+  -H "X-EQX-API-Key: $EQX_API_KEY" -H "Content-Type: application/json" \
+  -d '{"market":"KE","source_asset":"USDC","source_amount":"100.00","payout_method":"MOBILE_MONEY","beneficiary_id":"RECIPIENT_ID"}'
+```
+
+Use the request only if the route is available to your sandbox account. Confirm the returned amount and expiration, then replace `QUOTE_ID`, `RECIPIENT_ID`, and `REQUEST_KEY` in the commit request:
+
+```bash
+curl --fail-with-body -X POST "$EQX_API_BASE/v1/api/transactions/commit" \
+  -H "X-EQX-API-Key: $EQX_API_KEY" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: REQUEST_KEY" \
+  -d '{"quote_id":"QUOTE_ID","beneficiary_id":"RECIPIENT_ID"}'
+```
+
+Save `data.transaction_id` and verify its state with [Get a send](/reference/sends/gettransactiondetail).
