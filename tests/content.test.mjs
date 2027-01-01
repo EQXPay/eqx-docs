@@ -17,6 +17,16 @@ test('every guide has provenance, a useful description, and a reachable navigati
   }
 });
 
+test('each Fumadocs navigation file lists its pages and folders exactly once', () => {
+  for (const file of walk('content/docs').filter(file => path.basename(file) === 'meta.json')) {
+    const { pages } = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const entries = fs.readdirSync(path.dirname(file), { withFileTypes: true })
+      .filter(entry => entry.isDirectory() || /\.mdx?$/.test(entry.name))
+      .map(entry => entry.isDirectory() ? entry.name : path.parse(entry.name).name);
+    assert.deepEqual([...pages].sort(), entries.sort(), file);
+  }
+});
+
 test('legacy links have explicit destinations and Mintlify has one successor', () => {
   const redirects = JSON.parse(fs.readFileSync('lib/redirects.json', 'utf8'));
   for (const old of ['/introduction', '/quickstart', '/concepts/beneficiaries', '/concepts/payouts', '/concepts/collections', '/ai-integrations']) assert.ok(redirects[old], old);

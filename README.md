@@ -13,9 +13,11 @@ pnpm test:e2e
 pnpm build
 ```
 
-Open http://localhost:3016. Edit guides in `content/docs/` and add each page to the nearest `meta.json`. To edit MDX in a visual browser editor, run `pnpm docs:editor`. Fumadocs Studio is an optional community tool. Review its changes in Git before publishing.
+Open http://localhost:3016. Edit guides in `content/docs/` and add each page to the nearest `meta.json`. Run `pnpm test` to catch missing pages, duplicate entries, and folders omitted from navigation. To edit MDX in a visual browser editor, run `pnpm docs:editor`. Fumadocs Studio is an optional community tool. Review its changes in Git before publishing.
 
 Use `specs-v2/GLOSSARY.md` and the governing specs for product behavior. The page frontmatter records provenance. Check examples against the backend snapshot and preserve exact wire paths even where product names have changed.
+
+Treat `api-reference/openapi.json` and `webhooks/events.json` as generated files. Make contract changes in `eqx-core` so the next export preserves them.
 
 Regenerate both OpenAPI copies, `webhooks/events.json`, and the API page index with `pnpm generate:contracts` from a checkout with `../eqx-core` and its dependencies installed. For another checkout, set `EQX_CORE_PATH`. The exporter uses the controller’s integrator audience and the documented workspace operations for Receives and Hosted Checkout. Dashboard account management and hosted-page token routes are excluded. Review changes before publishing. The public contract is also available at `/openapi.json`.
 

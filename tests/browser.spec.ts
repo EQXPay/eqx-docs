@@ -363,7 +363,13 @@ test('nested sidebar entries use smaller type and preserve their labels', async 
   await expect(sidebar.getByRole('link', { name: 'List send routes GET', exact: true }))
     .toHaveCSS('font-size', '12px');
   await expect(sidebar.getByRole('button', { name: 'Sends', exact: true })).toHaveCSS('font-size', '14px');
-  await sidebar.getByRole('button', { name: 'Checkout', exact: true }).click();
+  const checkout = sidebar.getByRole('button', { name: 'Checkout', exact: true });
+  await expect(async () => {
+    await checkout.scrollIntoViewIfNeeded();
+    await expect(checkout).toBeInViewport({ ratio: 0.9, timeout: 500 });
+  }).toPass({ timeout: 5000 });
+  await checkout.click();
+  await expect(checkout).toHaveAttribute('aria-expanded', 'true');
   await expect(sidebar.getByRole('link', { name: 'Get session by ID GET', exact: true }))
     .toHaveCSS('font-size', '12px');
 
@@ -407,6 +413,26 @@ for (const theme of ['light', 'dark']) {
       await page.setViewportSize({ width: 375, height: 900 });
       expect.soft(await width(), url + ' after resize').toBeLessThanOrEqual(376);
       await page.setViewportSize({ width: 320, height: 900 });
+    }
+  });
+}
+
+for (const route of ['/docs', '/reference/v1/sends/getroutes']) {
+  test(`sidebar resources on ${route} work on desktop and mobile`, async ({ page }) => {
+    for (const mobile of [false, true]) {
+      await page.setViewportSize({ width: mobile ? 375 : 1440, height: 900 });
+      await page.goto(route);
+      if (mobile) await page.getByRole('button', { name: 'Open Sidebar', exact: true }).click();
+      const sidebar = page.locator(mobile ? '#nd-sidebar-mobile' : '#nd-sidebar');
+      for (const [name, href] of [
+        ['Documentation', '/docs'],
+        ['Status', 'https://status.eqxpay.io'],
+        ['Community', 'https://discord.com/invite/kXC5jfWs2'],
+      ]) {
+        const link = sidebar.getByRole('link', { name, exact: true });
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('href', href);
+      }
     }
   });
 }
