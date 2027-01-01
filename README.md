@@ -1,23 +1,32 @@
-# eqx-docs
+# EQX Pay developer documentation
 
-Mintlify developer portal for the EQXPay API. `docs.json` is the only navigation file (the old `mint.json` is retired).
+This Fumadocs and Next.js portal serves EQX integration guides, recipes, the OpenAPI reference, release notes, and read-only documentation tools for AI clients.
 
-## Authored versus generated
-
-| Path | Owner | Edit by hand |
-|---|---|---|
-| `*.mdx`, `docs.json`, `images/`, `scripts/` | this repo | yes |
-| `api-reference/openapi.json` | CI, generated from `eqx-core` (`scripts/export-openapi.ts`) | never |
-| `webhooks/events.json` | CI, generated from `eqx-core` (`scripts/export-webhook-catalog.ts`) | never |
-
-The two generated files are produced by the `publish-integrator-openapi.yml` workflow in the platform repository and overwritten on every run, so a hand edit does not survive. Fix the source in `eqx-core` (controllers, DTOs, webhook catalog) instead. `webhooks/events.json` appears after the first successful run of that workflow; it is not committed before then.
-
-Known gap (tracked outside this repo, blocks CI publishing): the pnpm aliases `openapi:export:integrator` and `webhook:export:catalog` that the workflow calls are not wired in `eqx-core/package.json`, so the workflow cannot produce the artefacts until they are.
-
-## Checks
+Run on Node.js 24 with pnpm:
 
 ```bash
-node scripts/check-nav.mjs   # every .mdx is in docs.json, every nav entry has a file, no mint.json
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm test
+pnpm typecheck
+pnpm test:e2e
+pnpm build
 ```
 
-Preview locally with `mint dev` (Mintlify CLI) from this directory.
+Open http://localhost:3016. Edit guides in `content/docs/` and add each page to the nearest `meta.json`. Run `pnpm test` to catch missing pages, duplicate entries, and folders omitted from navigation. To edit MDX in a visual browser editor, run `pnpm docs:editor`. Fumadocs Studio is an optional community tool. Review its changes in Git before publishing.
+
+Use `specs-v2/GLOSSARY.md` and the governing specs for product behavior. The page frontmatter records provenance. Check examples against the backend snapshot and preserve exact wire paths even where product names have changed.
+
+Treat `api-reference/openapi.json` and `webhooks/events.json` as generated files. Make contract changes in `eqx-core` so the next export preserves them.
+
+Regenerate both OpenAPI copies, `webhooks/events.json`, and the API page index with `pnpm generate:contracts` from a checkout with `../eqx-core` and its dependencies installed. For another checkout, set `EQX_CORE_PATH`. The exporter uses the controller’s integrator audience and the documented workspace operations for Receives and Hosted Checkout. Dashboard account management and hosted-page token routes are excluded. Review changes before publishing. The public contract is also available at `/openapi.json`.
+
+Host Next.js with `pnpm build` and `pnpm start`. Search and `/mcp` require a server runtime. Existing public doc paths are mapped in `lib/redirects.json`.
+
+API operations use versioned URLs such as `/reference/v1/sends/getroutes`. Each published version also has a schema at `/openapi/<version>`. Before regenerating the contract for a new major version, save and register the outgoing contract and catalog in `lib/reference-versions.ts`. Register the new snapshot with its first operation and release status. The reference entry point opens the highest stable version, and existing unversioned operation links resolve to v1.
+
+The API playground uses the reference's sandbox URL. To supply a deployed sandbox URL, set `EQX_SANDBOX_API_BASE` when generating the contracts. Requests are sent by the reader's browser. Verify CORS from the docs origin and confirm that an authenticated read-only request succeeds before publishing the generated server URL.
+
+Component references for the original EQX home design include the [21st.dev Bento Grid Hero](https://preview.21st.dev/%40ln-dev7/components/bento-02) and [21st.dev terminal bento grid](https://mcp.21st.dev/%40arihantcodes_1f7b8c4d/components/bento-grid). Assets come from the provided EQX Pay brand package.
+
+See [the revamp notes](maintenance/revamp-plan.md) for the reference audit and implementation scope.

@@ -1,0 +1,20 @@
+---
+title: "Sandbox and production"
+description: "Keep integration testing separate from production traffic."
+type: reference
+sources:
+  - "specs-v2/009-modules-frontend-surfaces/007-feature-developer-docs-portal/spec.md"
+---
+
+## API base URLs
+
+The previous EQX API reference defined these base URLs.
+
+| Environment | Base URL |
+| --- | --- |
+| Production | `https://api.eqxpay.io` |
+| Sandbox | `https://sandbox.api.eqxpay.io` |
+
+These hostnames do not resolve in public DNS. The playground uses the sandbox URL displayed in the API reference. For your integration, use the base URL EQX provides during [sandbox onboarding](/docs/quickstart#before-you-begin). Confirm the production URL, workspace access, and enabled rails with EQX before going live.
+
+Keep credentials, webhook secrets, and test data separate for each environment. The paths in the [API reference](/reference) include the `/v1` version prefix.

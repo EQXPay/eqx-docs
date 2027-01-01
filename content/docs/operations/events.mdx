@@ -1,0 +1,29 @@
+---
+title: "Webhook event catalog"
+description: "Look up the events listed in the generated backend catalog."
+type: reference
+sources:
+  - "specs-v2/004-modules-custody-funding-and-events/005-feature-webhooks-and-events/spec.md"
+---
+
+Select an event to view its payload in the Webhook API reference. Use active events for integration. Planned entries describe future behavior.
+
+| Event | Availability | Meaning |
+| --- | --- | --- |
+| [`retail.transaction.committed`](/reference/webhooks#event-retail-transaction-committed) | Active | Payout transaction committed |
+| [`retail.payout.dispatched`](/reference/webhooks#event-retail-payout-dispatched) | Active | Payout dispatched to provider |
+| [`retail.payout.completed`](/reference/webhooks#event-retail-payout-completed) | Active | Payout completed successfully |
+| [`retail.payout.failed`](/reference/webhooks#event-retail-payout-failed) | Active | Payout failed |
+| [`retail.payout.reconciliation_required`](/reference/webhooks#event-retail-payout-reconciliation-required) | Active | Payout requires manual reconciliation |
+| [`settlement.request.created`](/reference/webhooks#event-settlement-request-created) | Active | Settlement request created |
+| [`settlement.request.funded`](/reference/webhooks#event-settlement-request-funded) | Planned | Settlement request funded |
+| [`settlement.request.executed`](/reference/webhooks#event-settlement-request-executed) | Planned | Settlement request executed |
+| [`settlement.request.completed`](/reference/webhooks#event-settlement-request-completed) | Planned | Settlement request completed |
+| [`settlement.request.failed`](/reference/webhooks#event-settlement-request-failed) | Planned | Settlement request failed |
+| [`deposit.received`](/reference/webhooks#event-deposit-received) | Planned | On-chain deposit detected |
+| [`deposit.confirmed`](/reference/webhooks#event-deposit-confirmed) | Planned | On-chain deposit confirmed |
+| [`deposit.credited`](/reference/webhooks#event-deposit-credited) | Active | Deposit credited to user balance |
+| [`deposit.failed`](/reference/webhooks#event-deposit-failed) | Planned | Deposit processing failed |
+| [`customer.verification.approved`](/reference/webhooks#event-customer-verification-approved) | Planned | Customer KYC/KYB approved |
+| [`customer.verification.rejected`](/reference/webhooks#event-customer-verification-rejected) | Planned | Customer KYC/KYB rejected |
+| [`customer.verification.review_required`](/reference/webhooks#event-customer-verification-review-required) | Planned | Customer verification requires manual review |

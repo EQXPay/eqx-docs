@@ -1,0 +1,25 @@
+---
+title: "Integrate hosted checkout"
+description: "Test session creation, redirect, and final status."
+type: tutorial
+sources:
+  - "specs-v2/009-modules-frontend-surfaces/005-feature-hosted-checkout/spec.md"
+---
+
+1. Create a [checkout session](/reference/checkout/createsession) on your backend, using a sandbox workspace token.
+2. Store the session ID and redirect to the checkout URL.
+3. Return to your application and fetch the session from your backend.
+4. Confirm that your application waits for server-side payment verification.
+
+## Verify the redirect and payment separately
+
+Your success and cancellation URLs should lead to pages you control. Store an association between the EQX session and your own order before redirecting. When the customer returns, show the outcome from your backend or a pending message while you verify it.
+
+Set `SESSION_ID` to the returned `session_id` and `ACCESS_TOKEN` to the relevant sandbox workspace token:
+
+```bash
+curl --fail-with-body "$EQX_API_BASE/v1/checkout/sessions/$SESSION_ID" \
+  -H "Authorization: Bearer $ACCESS_TOKEN"
+```
+
+If the session has a linked receive, use the [receive lookup](/reference/receives/getcollection) to check the payment. Test a cancellation and an expired session before continuing to the [production checklist](/docs/operations/go-live).

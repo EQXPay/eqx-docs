@@ -1,0 +1,12 @@
+---
+title: "Reconcile webhook deliveries"
+description: "Handle duplicate notices and confirm payment state."
+type: tutorial
+sources:
+  - "specs-v2/004-modules-custody-funding-and-events/005-feature-webhooks-and-events/spec.md"
+---
+
+1. Verify and save an incoming event.
+2. Replay that event against your test handler.
+3. Confirm that it does not produce a second state change.
+4. Match the event to the API resource and your own order reference.
